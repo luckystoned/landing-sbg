@@ -1,0 +1,30 @@
+---
+import SectionLabel from '@/components/ui/SectionLabel.astro';
+import StatusBadge from '@/components/ui/StatusBadge.astro';
+import type { ContentStatus } from '@/schemas/proposal';
+import type { EditorialContent } from '@/data/sbg/proposal';
+interface Props { id: string; index: string; content: EditorialContent; status: ContentStatus; tone?: 'light' | 'accent'; source?: { label: string; url: string } }
+const { id, index, content, status, tone = 'light', source } = Astro.props;
+---
+<section id={id} class:list={['editorial', {'editorial--accent':tone==='accent'}]} aria-labelledby={`${id}-title`} data-status={status}>
+  <header><SectionLabel {index} label={content.label} /><StatusBadge {status} label={status === 'CONFIRMED' ? 'Territorio de marca' : 'Propuesta'} /></header>
+  <div class="editorial__intro"><h2 id={`${id}-title`}>{content.heading}</h2><p>{content.intro}</p></div>
+  <ol>{content.items.map((item,index)=><li><span>{String(index+1).padStart(2,'0')}</span><h3>{item.title}</h3><p>{item.description}</p></li>)}</ol>
+  <p class="editorial__closing">{content.closing}</p>
+  {source && <a class="editorial__source" href={source.url}>{source.label} ↗</a>}
+</section>
+<style>
+.editorial { padding-inline:var(--space-gutter);background:var(--color-bg-secondary); }
+.editorial--accent { background:#eee6dd; }
+header { display:flex;justify-content:space-between;gap:1rem; }
+.editorial__intro { display:grid;gap:2rem;margin:clamp(3rem,8vw,7rem) 0; }
+h2 { max-width:16ch;font-size:var(--text-display-lg);letter-spacing:-.04em;margin:0;line-height:.95; }
+.editorial__intro p { max-width:38ch;margin:0;color:var(--color-fg-muted);font-size:var(--text-body-lg); }
+ol { list-style:none;margin:0;padding:0;border-top:1px solid var(--color-fg-primary); }
+li { display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.6rem 1rem;padding:1.6rem 0;border-bottom:1px solid var(--color-border); }
+li span { font:.75rem/1.4 var(--font-utility);color:var(--color-accent); }
+h3,li p { margin:0; } h3 { line-height:1.1; } li p { grid-column:2;max-width:40ch;color:var(--color-fg-muted); }
+.editorial__closing { max-width:32ch;margin:3rem 0 0 auto;font:400 clamp(1.5rem,3vw,2.5rem)/1.15 var(--font-editorial); }
+.editorial__source { display:inline-block;margin-top:2rem;color:var(--color-accent);font-size:.8rem;text-underline-offset:.3em; }
+@media(min-width:48rem) { .editorial__intro { grid-template-columns:1.6fr 1fr;align-items:end;gap:3rem; } li { grid-template-columns:3rem 1fr 1.25fr;align-items:baseline; } li p { grid-column:3; } }
+</style>

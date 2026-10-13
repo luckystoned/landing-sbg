@@ -1,0 +1,48 @@
+---
+import StatusBadge from '@/components/ui/StatusBadge.astro';
+import { sbgProposal } from '@/data/sbg/proposal';
+const { data: content, status } = sbgProposal.hero;
+---
+<section class="hero" aria-labelledby="hero-title" data-status={status}>
+  <header class="hero__meta"><p>{content.signature}</p><p>{content.meta}</p></header>
+  <div class="hero__copy">
+    <StatusBadge {status} label="Premio propuesto" />
+    <h1 id="hero-title">{content.title.map(line => <span>{line}</span>)}</h1>
+    <p class="hero__statement">{content.statement}</p>
+    <p class="hero__description">{content.description}</p>
+    <a class="hero__cta" href="#opportunity">{content.cta}<span aria-hidden="true">↗</span></a>
+  </div>
+  <figure class="hero__visual">
+    <div class="spatial-study" aria-hidden="true"><div class="spatial-study__frame"></div><div class="spatial-study__sun"></div><div class="spatial-study__plinth"></div><span>SBG<br />+ ARTE</span></div>
+    <figcaption><strong>{content.visualLabel}</strong><span>{content.visualCaption}</span></figcaption>
+  </figure>
+  <ul class="hero__outcomes">{content.outcomes.map((text,index)=><li><span>0{index+1}</span>{text}</li>)}</ul>
+</section>
+<style>
+.hero { display:grid;gap:2.5rem; padding:1.25rem var(--space-gutter) 2rem; border:0; }
+.hero__meta { display:flex;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--color-fg-primary); }
+.hero__meta p { margin:0;font:600 .7rem/1.4 var(--font-utility);letter-spacing:.09em;text-transform:uppercase; }
+.hero__meta p:last-child { text-align:right;max-width:20ch;color:var(--color-fg-muted); }
+h1 { margin:.5rem 0 1.5rem;font-size:clamp(3.3rem,8vw,7.5rem);line-height:.93;letter-spacing:-.045em; }
+h1 span { display:block; }
+h1 span:last-child { color:var(--color-accent); }
+.hero__statement { max-width:23ch;font:400 clamp(1.65rem,2.6vw,2.5rem)/1.1 var(--font-editorial); }
+.hero__description { max-width:38ch;margin:1.5rem 0;color:var(--color-fg-muted); }
+.hero__cta { display:inline-flex;gap:2rem;align-items:center;min-height:3rem;padding:.9rem 1.2rem;background:var(--color-fg-primary);color:white;text-decoration:none;font:600 .75rem/1.4 var(--font-utility);text-transform:uppercase;letter-spacing:.06em; }
+.hero__cta:hover { background:var(--color-accent); }
+.hero__visual { margin:0;min-width:0; }
+.spatial-study { position:relative;isolation:isolate;aspect-ratio:4/5;overflow:hidden;background:#ded9d0;border:1px solid #cec7bb; }
+.spatial-study::before { content:'';position:absolute;inset:0 0 28%;background:linear-gradient(110deg,#ece8e1,#bfb6a8); }
+.spatial-study::after { content:'';position:absolute;bottom:0;width:100%;height:28%;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),#b5aca0 25%),#cec5b9;border-top:1px solid #b5aca0;z-index:-1; }
+.spatial-study__frame { position:absolute;inset:12% 20% 28%;border:clamp(1.5rem,3.5vw,3rem) solid #f7f4ee;border-bottom:0;border-radius:50% 50% 0 0;box-shadow:1rem 1rem 1.8rem #52473733; }
+.spatial-study__sun { position:absolute;width:25%;aspect-ratio:1;border-radius:50%;background:var(--color-brand);top:32%;left:37.5%;box-shadow:.3rem .5rem .8rem #4a30232b; }
+.spatial-study__plinth { position:absolute;bottom:15%;left:35%;width:30%;height:23%;background:linear-gradient(90deg,#a69c8f 0 22%,#eae5dc 22%);box-shadow:2rem 1rem 1.5rem #51463630; }
+.spatial-study>span { position:absolute;left:7%;bottom:6%;font:600 .65rem/1.5 var(--font-utility);letter-spacing:.15em; }
+figcaption { display:grid;gap:.5rem;padding-top:.75rem;font:.7rem/1.5 var(--font-utility);color:var(--color-fg-muted); }
+figcaption strong { text-transform:uppercase;letter-spacing:.09em;color:var(--color-fg-primary);font-weight:500; }
+.hero__outcomes { list-style:none;padding:0;margin:0;border-top:1px solid var(--color-fg-primary); }
+.hero__outcomes li { display:flex;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--color-border);font:500 .75rem/1.4 var(--font-utility);text-transform:uppercase; }
+.hero__outcomes span { color:var(--color-accent); }
+@media(min-width:48rem) { .hero { grid-template-columns:1.2fr 1fr;column-gap:3rem; } .hero__meta,.hero__outcomes { grid-column:1/-1; } .hero__meta p:last-child { max-width:none; } .hero__copy { padding-top:1rem; } .hero__visual { align-self:center; } .hero__outcomes { display:grid;grid-template-columns:repeat(3,1fr); } .hero__outcomes li { border:0;padding:1.2rem 1rem 0 0; } }
+@media(min-width:64rem) { .hero { column-gap:5rem;row-gap:3rem; } .hero__visual { padding-top:1rem; } }
+</style>

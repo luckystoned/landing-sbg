@@ -1,0 +1,29 @@
+---
+import { sbgProposal as proposal, sbgGesCase } from '@/data/sbg/proposal';
+import Hero from '@/sections/Hero.astro';
+import EditorialSection from '@/sections/EditorialSection.astro';
+import Opportunity from '@/sections/Opportunity.astro';
+import PremioConcept from '@/sections/PremioConcept.astro';
+import WhySiteSpecific from '@/sections/WhySiteSpecific.astro';
+import Journey from '@/sections/Journey.astro';
+import HiddenSystem from '@/sections/HiddenSystem.astro';
+import GesCaseStudy from '@/sections/GesCaseStudy.astro';
+import BandadasValue from '@/sections/BandadasValue.astro';
+import FinalCta from '@/sections/FinalCta.astro';
+---
+<main id="content" class="mx-auto max-w-content">
+  <Hero />
+  <EditorialSection id="territory" index="01" content={proposal.territory.data} status={proposal.territory.status} source={{label:proposal.territory.data.sourceLabel,url:proposal.territory.data.sourceUrl}} />
+  <Opportunity status={proposal.opportunity.status} opportunity={proposal.opportunity.data} copy={{label:'La oportunidad para SBG'}} />
+  <EditorialSection id="campaign" index="03" content={proposal.campaign.data} status={proposal.campaign.status} tone="accent" />
+  <EditorialSection id="audiences" index="04" content={proposal.audiences.data} status={proposal.audiences.status} />
+  <PremioConcept status={proposal.prize.status} concept={proposal.prize.data} copy={{label:'El premio',status:'Primera edición propuesta'}} />
+  <WhySiteSpecific content={proposal.siteSpecific.data} copy={{label:'Valor para el showroom',heading:'El showroom también puede ser un espacio para el arte.',culture:'Productos + diseño + arte.'}} />
+  <Journey status={proposal.journey.status} phases={proposal.journey.data} copy={{label:'Cómo funcionaría',heading:'Seis meses. Una convocatoria. Una obra.',asideLabel:'Duración estimada · Propuesta',aside:'El recorrido se plantea para aproximadamente seis meses. Fechas, presupuesto, espacio y factibilidad se definirían junto a SBG antes del lanzamiento.'}} />
+  <EditorialSection id="events" index="08" content={proposal.events.data} status={proposal.events.status} tone="accent" />
+  <BandadasValue value={proposal.bandadasValue.data} copy={{label:'La gestión de Bandadas',evidence:'Alcance propuesto',system:'De principio a fin'}} />
+  <HiddenSystem system={proposal.hiddenSystem.data} index="10" copy={{label:'El sistema detrás del premio',record:'Gestión integral propuesta',archive:'SBG · Propuesta 2027',simple:'Una iniciativa, múltiples capas'}} />
+  <GesCaseStudy content={sbgGesCase.data} status={sbgGesCase.status} copy={{label:'Evidencia operativa',status:'Caso en curso',closing:'Un antecedente de operación para conversar sobre el próximo proyecto.',evidenceStatuses:['Caso en curso · landing publicada','Caso en curso · flujo real','Caso en curso · comunicación']}} />
+  <EditorialSection id="future" index="12" content={proposal.future.data} status={proposal.future.status} />
+  <FinalCta closing={proposal.closing.data} copy={{meta:'Propuesta privada · 2027'}} />
+</main>
