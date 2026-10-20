@@ -11,15 +11,53 @@ const { content, status, copy } = Astro.props;
 const assets = [gesImages.landing, gesImages.flow, gesImages.communication];
 ---
 <section id="ges-case" class="ges" aria-labelledby="ges-title" data-status={status}>
-  <header><SectionLabel index="11" label={copy?.label ?? "Proof of execution"} /><StatusBadge {status} label={copy?.status ?? "Case in progress"} /></header>
+  <header><SectionLabel index="11" label={copy?.label ?? content.name} /><StatusBadge {status} label={copy?.status} /></header>
   <EditorialHeading id="ges-title" level="h2" size="display-lg">{content.headline}</EditorialHeading>
   <p class="summary">{content.summary}</p>
   <ul class="capabilities">{content.capabilities.map((item) => <li>{item}</li>)}</ul>
-  {content.verifiedFacts.length > 0 && <dl class="facts">{content.verifiedFacts.map((fact) => <div><dt>{fact.value}</dt><dd>{fact.label}</dd></div>)}</dl>}
+  {content.verifiedFacts.length > 0 && <dl class="facts">{content.verifiedFacts.map((fact) => <div><dt>{fact.value}<span>{fact.label}</span></dt><dd>{fact.detail}</dd></div>)}</dl>}
+  <p class="result">{content.resultNote}</p>
+  <ul class="insights">{content.insights.map((insight) => <li><h3>{insight.title}</h3><p>{insight.description}</p></li>)}</ul>
+  <p class="source">{content.sourceNote}</p>
+  <aside class="application" aria-labelledby="ges-application-title" data-status={content.application.status}>
+    <StatusBadge status={content.application.status} label="Aplicación propuesta" />
+    <h3 id="ges-application-title">{content.application.data.title}</h3>
+    <p>{content.application.data.description}</p>
+  </aside>
   <div class="evidence">{content.evidence.map((item,index) => <EvidenceItem {...item} asset={assets[index]} statusLabel={copy?.evidenceStatuses?.[index]} />)}</div>
   <p class="progress">{content.progressNote}</p>
   <div class="closing"><strong>{content.closing}</strong><p>{copy?.closing ?? "Bandadas diseña y opera el sistema completo detrás de la convocatoria."}</p></div>
 </section>
 <style>
-  .ges{padding-inline:var(--space-gutter);background:var(--color-bg-secondary)}header{display:flex;justify-content:space-between;gap:1rem}.ges :global(.editorial-heading){max-width:13ch;margin:clamp(3rem,8vw,7rem) 0 2rem}.summary{max-width:40rem;font-size:var(--text-body-lg)}.capabilities{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:3rem 0;padding:1.5rem 0;border-block:1px solid var(--color-border);list-style:none;text-transform:uppercase;font:600 var(--text-eyebrow)/1.3 var(--font-utility)}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--color-border);border:1px solid var(--color-border)}.facts div{padding:1.5rem;background:var(--color-bg-secondary)}dt{font:400 clamp(1.8rem,4vw,3.5rem)/1 var(--font-display)}dd{margin:.5rem 0 0;font-size:var(--text-caption);text-transform:uppercase}.evidence{display:grid;gap:3rem;margin-block:clamp(4rem,10vw,8rem)}.progress{max-width:36rem}.closing{margin-block-start:4rem;padding-block-start:2rem;border-block-start:1px solid var(--color-fg-primary)}.closing strong{font:400 clamp(2.2rem,6vw,5rem)/.95 var(--font-display)}.closing p{margin:1rem 0 0}@media(min-width:48rem){.facts{grid-template-columns:repeat(4,1fr)}.evidence{grid-template-columns:repeat(3,1fr);align-items:start}.evidence>*:nth-child(2){margin-block-start:5rem}}
+  .ges { padding-inline: var(--space-gutter); background: var(--color-bg-secondary); }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+  .ges :global(.editorial-heading) { max-width: 13ch; margin: clamp(3rem,8vw,7rem) 0 2rem; }
+  .summary { max-width: 40rem; font-size: var(--text-body-lg); }
+  .capabilities { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 3rem 0; padding: 1.5rem 0; border-block: 1px solid var(--color-border); list-style: none; text-transform: uppercase; font: 600 var(--text-eyebrow)/1.3 var(--font-utility); }
+  .facts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); }
+  .facts div { padding: clamp(1rem,2vw,1.5rem); background: var(--color-bg-secondary); }
+  dt { font: 400 clamp(1.8rem,4vw,3.5rem)/1 var(--font-display); }
+  dt span { display: block; margin-top: 1rem; font: 600 var(--text-caption)/1.4 var(--font-utility); text-transform: uppercase; }
+  dd { margin: .75rem 0 0; font-size: var(--text-caption); }
+  h3 { font: 400 clamp(1.5rem,2.5vw,2rem)/1.15 var(--font-display); }
+  .result { margin-block: 3rem; max-width: 44rem; }
+  .insights { display: grid; gap: 2rem; margin: 0; padding: 0; list-style: none; }
+  .insights li { border-block-start: 1px solid var(--color-border); padding-block-start: 1.5rem; }
+  .insights h3 { margin: 0 0 1rem; }
+  .insights p { margin: 0; }
+  .source { max-width: 52rem; margin-block: 2rem 0; font-size: var(--text-caption); }
+  .application { margin-block-start: 3rem; padding-block: 2rem; border-block: 1px solid var(--color-fg-primary); }
+  .application h3 { margin-block: 1.5rem 1rem; }
+  .application p { max-width: 48rem; margin: 0; }
+  .evidence { display: grid; gap: 3rem; margin-block: clamp(4rem,10vw,8rem); }
+  .progress { max-width: 40rem; }
+  .closing { margin-block-start: 4rem; padding-block-start: 2rem; border-block-start: 1px solid var(--color-fg-primary); }
+  .closing strong { font: 400 clamp(2.2rem,6vw,5rem)/.95 var(--font-display); }
+  .closing p { margin: 1rem 0 0; }
+  @media (min-width: 48rem) {
+    .facts { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    .insights { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .evidence { grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; }
+    .evidence > *:nth-child(2) { margin-block-start: 5rem; }
+  }
 </style>

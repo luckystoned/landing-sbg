@@ -32,7 +32,7 @@ Precisa, cultural y segura. Premium significa elegir bien las palabras, no volve
 - Partnership: `POTENTIAL PARTNERSHIP` o `VINCULACIÓN PROPUESTA`.
 - Roadmap: `PROPOSED TIMELINE`.
 - Premio y obra site-specific: `PROPOSED` visible o lenguaje condicional.
-- GES: `CASE IN PROGRESS` siempre visible.
+- GES: `CONFIRMED`, con “Edición cerrada · Resultados confirmados” visible. El desarrollo de la obra conserva horizonte 2027 y no se presenta como ejecutado.
 
 ## Palabras a evitar
 
@@ -44,7 +44,7 @@ No usar “revolucionar”, “disruptivo”, “ecosistema 360”, “experienc
 | --- | --- |
 | “Una experiencia innovadora que revoluciona el arte.” | “Una convocatoria para interpretar el universo SBG.” |
 | “Una alianza con el museo.” | “Proponemos explorar una vinculación con el museo.” |
-| “Bandadas hizo el Premio GES.” | “Bandadas está operando el Premio GES 2026. El proceso sigue en curso.” |
+| “La obra de GES ya está terminada.” | “La convocatoria y la selección de GES están cerradas. El desarrollo de la obra tiene horizonte 2027.” |
 | “La obra va a ser permanente.” | “La obra se concibe para pertenecer conceptualmente a ese espacio.” |
 | “Solución 360.” | “Estrategia, tecnología, comunicación y operación en un mismo proceso.” |
 

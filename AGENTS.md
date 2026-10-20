@@ -32,7 +32,7 @@ Todo dato sensible debe declarar uno de estos estados tipados:
 - `PROPOSED`: idea, partnership, aplicación o cronograma tentativo; siempre debe rotularse como propuesta o posibilidad.
 - `CASE_IN_PROGRESS`: evidencia real de un caso todavía en curso; nunca insinuar cierre o resultados finales.
 
-No inventar métricas, participantes, visitas, conversiones, alcance, ROI, ganadores, alianzas ni compromisos. Toda vinculación institucional requiere validación; el brief vigente no propone un museo específico. Premio GES a las Artes 2026 es `CASE_IN_PROGRESS`. Ante una duda, conservar lenguaje condicional y pedir validación.
+No inventar métricas, participantes, visitas, conversiones, alcance, ROI, ganadores, alianzas ni compromisos. Toda vinculación institucional requiere validación; el brief vigente no propone un museo específico. Premio GES a las Artes 2026 es `CONFIRMED` como edición cerrada, según actualización aprobada por el usuario y reporte interno al 20/10/2026. No confundir el cierre de convocatoria y selección con la ejecución de la obra, cuyo horizonte es 2027. Ante una duda, conservar lenguaje condicional y pedir validación.
 
 ## Stack
 

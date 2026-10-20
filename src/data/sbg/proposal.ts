@@ -182,20 +182,36 @@ export const sbgProposal = {
   },
 } satisfies Record<string, StatusedContent<unknown>>;
 
-// Existing evidence in this repository; no inherited participation metrics are published.
+// Fuente: reporte interno GES, corte 20/10/2026. Trazabilidad en docs/ges-results.md.
 export const sbgGesCase = {
-  status: contentStatuses.caseInProgress,
+  status: contentStatuses.confirmed,
   data: {
-    name: 'Premio GES a las Artes 2026', headline: 'Un proceso que ya estamos operando.',
-    summary: 'Premio GES a las Artes 2026: plataforma, comunicación y gestión de una convocatoria real.',
+    name: 'Premio GES a las Artes 2026', headline: 'Una convocatoria. Resultados concretos.',
+    summary: 'Premio GES a las Artes 2026: una edición cerrada que reunió propuestas artísticas, documentación y evaluación en la plataforma de Bandadas.',
     capabilities: ['Convocatoria', 'Plataforma', 'Artistas y soporte', 'Jurado', 'Comunicación', 'Operación'],
-    verifiedFacts: [],
+    verifiedFacts: [
+      { value: '106', label: 'Postulaciones recibidas', detail: 'Expedientes enviados, incluidas 4 descalificaciones.' },
+      { value: '4', label: 'Finalistas', detail: 'Selección final confirmada por la organización.' },
+      { value: '5', label: 'Jurados', detail: 'Tres criterios de evaluación por expediente.' },
+      { value: '100%', label: 'Cobertura de puntuación', detail: '1.590 puntuaciones registradas sobre 1.590 esperadas.' },
+    ],
+    resultNote: 'La convocatoria y la selección están cerradas. El desarrollo de la obra tiene horizonte 2027; el presupuesto y el calendario definitivo corresponden a una etapa posterior.',
+    insights: [
+      { title: '82,1% con cuentas nuevas', description: '87 de las 106 postulaciones provinieron de cuentas creadas desde la apertura. Describe la incorporación a Bandadas.' },
+      { title: 'Al menos 1.778 recursos', description: 'Imágenes, presupuestos, cronogramas, planos e instructivos registrados en los tipos relevados: una referencia concreta de la escala documental gestionada.' },
+      { title: '45,3% en las últimas 72 horas', description: '48 de los 106 envíos se concentraron al cierre. Un aprendizaje para dimensionar soporte y monitoreo en el tramo de mayor demanda.' },
+    ],
+    sourceNote: 'Fuente: reporte interno Bandadas / GES, corte al 20 de octubre de 2026. Universo: 106 expedientes. La cobertura de puntuación corresponde a la matriz registrada al corte.',
+    application: {
+      status: contentStatuses.proposed,
+      data: { title: 'Qué podríamos aplicar en SBG', description: 'Preparar la documentación desde el inicio, prever soporte reforzado al cierre y acordar criterios con el jurado antes de evaluar. Proponemos definir desde el lanzamiento cómo medir alcance, visitas al showroom y asociación de marca.' },
+    },
     evidence: [
       { index: '01', title: 'Landing de GES', ratio: '2:1', caption: 'Landing publicada de la convocatoria.', href: 'https://premio-ges.bandadas.com' },
       { index: '02', title: 'Flujo de postulación', ratio: '1:1', caption: 'Registro documental del formulario de la convocatoria.' },
       { index: '03', title: 'Comunicación', ratio: '4:5', caption: 'Pieza documental de difusión del premio.' },
     ],
-    progressNote: 'Caso en curso. Estas evidencias muestran la operación; no representan resultados finales ni una proyección de resultados para SBG.',
-    closing: 'Experiencia aplicada a la gestión.',
+    progressNote: 'Los resultados corresponden a GES y no proyectan participación ni resultados para SBG.',
+    closing: 'Experiencia para el próximo premio.',
   } satisfies GesCaseContent,
 };

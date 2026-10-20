@@ -9,7 +9,7 @@ export const gesImages = {
     width: 1600,
     height: 778,
     objectPosition: "50% 50%",
-    statusLabel: "Caso en curso · landing publicada",
+    statusLabel: "Archivo GES 2026 · landing publicada",
   },
   flow: {
     src: "/images/ges-application-flow-real-1600.jpg",
@@ -20,7 +20,7 @@ export const gesImages = {
     height: 1553,
     objectPosition: "50% 0%",
     objectPositionDesktop: "50% 0%",
-    statusLabel: "Caso en curso · flujo de postulación real",
+    statusLabel: "Archivo GES 2026 · flujo de postulación real",
   },
   communication: {
     src: "/images/ges-communication-real-1400.jpg",
@@ -31,6 +31,6 @@ export const gesImages = {
     height: 1400,
     objectPosition: "50% 48%",
     objectPositionDesktop: "50% 45%",
-    statusLabel: "Caso en curso · comunicación publicada",
+    statusLabel: "Archivo GES 2026 · comunicación publicada",
   },
 } satisfies Record<string, ResponsiveImage>;
