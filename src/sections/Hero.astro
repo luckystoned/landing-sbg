@@ -1,16 +1,19 @@
 ---
 import StatusBadge from '@/components/ui/StatusBadge.astro';
 import { sbgProposal } from '@/data/sbg/proposal';
-const { data: content, status } = sbgProposal.hero;
+import type { ContentStatus } from '@/schemas/proposal';
+type HeroContent = typeof sbgProposal.hero.data;
+interface Props { content?: HeroContent; status?: ContentStatus; badge?: string; ctaHref?: string }
+const { content = sbgProposal.hero.data, status = sbgProposal.hero.status, badge = 'Premio propuesto', ctaHref = '#opportunity' } = Astro.props;
 ---
 <section class="hero" aria-labelledby="hero-title" data-status={status}>
   <header class="hero__meta"><p>{content.signature}</p><p>{content.meta}</p></header>
   <div class="hero__copy">
-    <StatusBadge {status} label="Premio propuesto" />
+    <StatusBadge {status} label={badge} />
     <h1 id="hero-title">{content.title.map(line => <span>{line}</span>)}</h1>
     <p class="hero__statement">{content.statement}</p>
     <p class="hero__description">{content.description}</p>
-    <a class="hero__cta" href="#opportunity">{content.cta}<span aria-hidden="true">↗</span></a>
+    <a class="hero__cta" href={ctaHref}>{content.cta}<span aria-hidden="true">↗</span></a>
   </div>
   <figure class="hero__visual">
     <div class="spatial-study" aria-hidden="true"><div class="spatial-study__frame"></div><div class="spatial-study__sun"></div><div class="spatial-study__plinth"></div><span>SBG<br />+ ARTE</span></div>

@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import SbgPresentation from '@/components/common/SbgPresentation.astro';
+import SbgPremioPresentation from '@/components/common/SbgPremioPresentation.astro';
 import { homeMetadata } from '@/seo/metadata';
 import { buildWebPageSchema } from '@/seo/schemas';
 const schema = buildWebPageSchema({name:homeMetadata.title,description:homeMetadata.description,url:new URL(homeMetadata.canonicalPath,Astro.site ?? Astro.url.origin).href});
 ---
-<BaseLayout metadata={homeMetadata} {schema}><SbgPresentation /></BaseLayout>
+<BaseLayout metadata={homeMetadata} {schema}><SbgPremioPresentation /></BaseLayout>

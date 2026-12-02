@@ -6,12 +6,12 @@ import StatusBadge from "@/components/ui/StatusBadge.astro";
 
 import { gesImages } from "@/data/sbg/assets";
 import type { ContentStatus, GesCaseContent } from "@/schemas/proposal";
-interface Props { content: GesCaseContent; status: ContentStatus; copy?: { label: string; status: string; closing: string; evidenceStatuses?: readonly string[] } }
-const { content, status, copy } = Astro.props;
+interface Props { content: GesCaseContent; status: ContentStatus; copy?: { label: string; status: string; closing: string; evidenceStatuses?: readonly string[] }; index?: string }
+const { content, status, copy, index = "11" } = Astro.props;
 const assets = [gesImages.landing, gesImages.flow, gesImages.communication];
 ---
 <section id="ges-case" class="ges" aria-labelledby="ges-title" data-status={status}>
-  <header><SectionLabel index="11" label={copy?.label ?? content.name} /><StatusBadge {status} label={copy?.status} /></header>
+  <header><SectionLabel {index} label={copy?.label ?? content.name} /><StatusBadge {status} label={copy?.status} /></header>
   <EditorialHeading id="ges-title" level="h2" size="display-lg">{content.headline}</EditorialHeading>
   <p class="summary">{content.summary}</p>
   <ul class="capabilities">{content.capabilities.map((item) => <li>{item}</li>)}</ul>

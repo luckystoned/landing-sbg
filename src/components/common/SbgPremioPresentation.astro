@@ -1,0 +1,27 @@
+---
+// Versión vigente de la propuesta. La versión 1 vive en SbgPresentation.astro y se publica en /v1/.
+import { sbgPremio as premio } from '@/data/sbg/premio';
+import { sbgProposal, sbgGesCase } from '@/data/sbg/proposal';
+import Hero from '@/sections/Hero.astro';
+import EditorialSection from '@/sections/EditorialSection.astro';
+import PremioConcept from '@/sections/PremioConcept.astro';
+import PrizeOptions from '@/sections/PrizeOptions.astro';
+import FirstEdition from '@/sections/FirstEdition.astro';
+import HiddenSystem from '@/sections/HiddenSystem.astro';
+import GesCaseStudy from '@/sections/GesCaseStudy.astro';
+import FinalCta from '@/sections/FinalCta.astro';
+---
+<main id="content" class="mx-auto max-w-content">
+  <Hero content={premio.hero.data} status={premio.hero.status} badge="Primera edición · Propuesta" ctaHref="#alternativas" />
+  <EditorialSection id="por-que" index="01" content={premio.why.data} status={premio.why.status} />
+  <EditorialSection id="espacios" index="02" content={premio.spaces.data} status={premio.spaces.status} tone="accent" />
+  <PremioConcept index="03" status={premio.prize.status} concept={premio.prize.data} copy={{label:'El premio',status:'Primera edición · Propuesta'}} />
+  <PrizeOptions index="04" status={premio.options.status} content={premio.options.data} />
+  <FirstEdition index="05" status={premio.firstEdition.status} content={premio.firstEdition.data} />
+  <EditorialSection id="jurado" index="06" content={premio.jury.data} status={premio.jury.status} tone="accent" />
+  <EditorialSection id="encuentros" index="07" content={premio.events.data} status={premio.events.status} />
+  <HiddenSystem system={sbgProposal.hiddenSystem.data} index="08" copy={{label:'El sistema detrás del premio',record:'Gestión integral propuesta',archive:'SBG · Primera edición',simple:'Una iniciativa, múltiples capas'}} />
+  <GesCaseStudy index="09" content={sbgGesCase.data} status={sbgGesCase.status} copy={{label:'El caso GES · 2026',status:'Edición cerrada · Resultados confirmados',closing:'Un antecedente concreto para diseñar junto a SBG su primera edición.'}} />
+  <EditorialSection id="proyeccion" index="10" content={premio.projection.data} status={premio.projection.status} />
+  <FinalCta closing={premio.closing.data} copy={{meta:'Propuesta privada · Primera edición',discussion:'Modalidad · sede · premios · jurado · fecha de lanzamiento'}} />
+</main>

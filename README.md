@@ -8,7 +8,11 @@ La propuesta conecta arte, arquitectura, diseño y showroom: posicionamiento, ap
 
 Node.js 22 y pnpm 9.15.0. Ejecutar `pnpm install`, `pnpm dev`, `pnpm check` y `pnpm build`.
 
-`/` y `/nueva/` comparten la presentación mediante `SbgPresentation.astro`; la segunda conserva compatibilidad con enlaces anteriores. El contenido vive en `src/data/sbg/proposal.ts`, los contratos en `src/schemas/proposal.ts` y los colores en `src/styles/global.css`.
+`/` muestra la versión vigente (primera edición, diciembre 2026) mediante `SbgPremioPresentation.astro`; su contenido vive en `src/data/sbg/premio.ts`.
+
+`/v1/` conserva la versión 1 de la propuesta (octubre 2026) mediante `SbgPresentation.astro` y `src/data/sbg/proposal.ts`, como registro. Ambas versiones comparten el sistema detrás del premio y el caso GES, que siguen definidos en `proposal.ts`.
+
+Los contratos están en `src/schemas/proposal.ts` y los colores en `src/styles/global.css`.
 
 ## Privacidad
 

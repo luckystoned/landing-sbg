@@ -1,0 +1,9 @@
+---
+// Versión 1 de la propuesta (octubre 2026). Se conserva como registro; la home muestra la versión vigente.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SbgPresentation from '@/components/common/SbgPresentation.astro';
+import { v1Metadata } from '@/seo/metadata';
+import { buildWebPageSchema } from '@/seo/schemas';
+const schema = buildWebPageSchema({name:v1Metadata.title,description:v1Metadata.description,url:new URL(v1Metadata.canonicalPath,Astro.site ?? Astro.url.origin).href});
+---
+<BaseLayout metadata={v1Metadata} {schema}><SbgPresentation /></BaseLayout>
