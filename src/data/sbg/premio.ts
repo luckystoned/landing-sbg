@@ -19,6 +19,18 @@ export interface PrizeOptionsContent {
   closing: string;
 }
 
+export interface ReferencePrize { name: string; organizer: string; goal: string; work: string; result: string }
+
+export interface ReferencesContent {
+  label: string;
+  badge: string;
+  heading: string;
+  intro: string;
+  prizes: ReferencePrize[];
+  closing: string;
+  note: string;
+}
+
 export interface FirstEditionContent {
   label: string;
   heading: string;
@@ -59,6 +71,25 @@ export const sbgPremio = {
       ],
       closing: 'SBG, un actor activo de la cultura local.',
     } satisfies EditorialContent,
+  },
+  // Fuente: relevamiento de Bandadas sobre premios de la escena local (programa de arte Las Naves, julio 2026).
+  // Son referentes independientes: Bandadas no los organizó.
+  references: {
+    status: contentStatuses.confirmed,
+    data: {
+      label: 'Referentes',
+      badge: 'Escena local',
+      heading: 'Una tradición que ya existe.',
+      intro: 'En Buenos Aires, desarrolladoras, estudios y bancos ya usan el premio de arte para construir marca. Estas obras nacieron de esas iniciativas y hoy identifican a quienes las impulsaron.',
+      prizes: [
+        { name: 'Premio Chomer', organizer: 'Desarrolladora inmobiliaria', goal: 'Vincular el arte con sus desarrollos y dar visibilidad a artistas.', work: 'Esculturas y obras para espacios abiertos.', result: 'Obras emplazadas en sus proyectos, branding cultural y prestigio.' },
+        { name: 'Premio Azcuy', organizer: 'Azcuy, Buenos Aires', goal: 'Poner en diálogo arte y arquitectura con obras de sitio específico.', work: 'Instalaciones e intervenciones espaciales.', result: 'Obras efímeras y permanentes, y legitimación cultural de la firma.' },
+        { name: 'Premio Santander', organizer: 'Banco Santander Argentina', goal: 'Apoyar la producción artística contemporánea.', work: 'Artes visuales contemporáneas.', result: 'Prestigio institucional y posicionamiento cultural para el banco.' },
+        { name: 'Premio Fundación Klemm', organizer: 'Fundación Klemm', goal: 'Consolidar la escena contemporánea y apoyar a artistas con trayectoria.', work: 'Pintura, escultura e instalaciones.', result: 'Uno de los premios más tradicionales: visibilidad y legitimidad.' },
+      ],
+      closing: 'El Premio SBG se suma a esa conversación.',
+      note: 'Referentes independientes de la escena local. No son proyectos realizados por Bandadas.',
+    } satisfies ReferencesContent,
   },
   spaces: {
     status: contentStatuses.proposed,

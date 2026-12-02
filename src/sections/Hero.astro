@@ -1,13 +1,14 @@
 ---
 import StatusBadge from '@/components/ui/StatusBadge.astro';
+import SbgLogo from '@/components/brand/SbgLogo.astro';
 import { sbgProposal } from '@/data/sbg/proposal';
 import type { ContentStatus } from '@/schemas/proposal';
 type HeroContent = typeof sbgProposal.hero.data;
-interface Props { content?: HeroContent; status?: ContentStatus; badge?: string; ctaHref?: string }
-const { content = sbgProposal.hero.data, status = sbgProposal.hero.status, badge = 'Premio propuesto', ctaHref = '#opportunity' } = Astro.props;
+interface Props { content?: HeroContent; status?: ContentStatus; badge?: string; ctaHref?: string; brandLogo?: boolean }
+const { content = sbgProposal.hero.data, status = sbgProposal.hero.status, badge = 'Premio propuesto', ctaHref = '#opportunity', brandLogo = false } = Astro.props;
 ---
 <section class="hero" aria-labelledby="hero-title" data-status={status}>
-  <header class="hero__meta"><p>{content.signature}</p><p>{content.meta}</p></header>
+  <header class="hero__meta">{brandLogo ? <p class="hero__brand"><SbgLogo label="SBG" /><span>× Bandadas</span></p> : <p>{content.signature}</p>}<p>{content.meta}</p></header>
   <div class="hero__copy">
     <StatusBadge {status} label={badge} />
     <h1 id="hero-title">{content.title.map(line => <span>{line}</span>)}</h1>
@@ -25,6 +26,8 @@ const { content = sbgProposal.hero.data, status = sbgProposal.hero.status, badge
 .hero { display:grid;gap:2.5rem; padding:1.25rem var(--space-gutter) 2rem; border:0; }
 .hero__meta { display:flex;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--color-fg-primary); }
 .hero__meta p { margin:0;font:600 .7rem/1.4 var(--font-utility);letter-spacing:.09em;text-transform:uppercase; }
+.hero__brand { display:flex;align-items:center;gap:.9rem; }
+.hero__meta:has(.hero__brand) { align-items:center; }
 .hero__meta p:last-child { text-align:right;max-width:20ch;color:var(--color-fg-muted); }
 h1 { margin:.5rem 0 1.5rem;font-size:clamp(3.3rem,8vw,7.5rem);line-height:.93;letter-spacing:-.045em; }
 h1 span { display:block; }

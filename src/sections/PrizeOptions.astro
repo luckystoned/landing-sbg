@@ -2,12 +2,14 @@
 import EditorialHeading from "@/components/ui/EditorialHeading.astro";
 import SectionLabel from "@/components/ui/SectionLabel.astro";
 import StatusBadge from "@/components/ui/StatusBadge.astro";
+import SbgPattern from "@/components/brand/SbgPattern.astro";
 import type { ContentStatus } from "@/schemas/proposal";
 import type { PrizeOptionsContent } from "@/data/sbg/premio";
 interface Props { index: string; status: ContentStatus; content: PrizeOptionsContent }
 const { index, status, content } = Astro.props;
 ---
 <section id="alternativas" class="options" aria-labelledby="alternativas-title" data-status={status}>
+  <SbgPattern id="options-trama" />
   <header><SectionLabel {index} label={content.label} inverse /><StatusBadge {status} label="Propuesta" /></header>
   <div class="options__intro">
     <EditorialHeading id="alternativas-title" level="h2" size="display-lg">{content.heading}</EditorialHeading>
@@ -32,7 +34,8 @@ const { index, status, content } = Astro.props;
   <p class="options__closing">{content.closing}</p>
 </section>
 <style>
-  .options { padding-inline: var(--space-gutter); background: var(--color-fg-primary); color: var(--color-on-dark); }
+  .options { position: relative; isolation: isolate; padding-inline: var(--space-gutter); background: var(--color-fg-primary); color: var(--color-on-dark); }
+  .options > :global(.sbg-pattern) { z-index: -1; }
   header { display: flex; justify-content: space-between; gap: 1rem; }
   .options__intro { display: grid; gap: 2rem; margin: clamp(3rem,8vw,7rem) 0; }
   .options__intro :global(.editorial-heading) { max-width: 12ch; }

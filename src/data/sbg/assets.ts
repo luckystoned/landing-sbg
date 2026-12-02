@@ -34,3 +34,34 @@ export const gesImages = {
     statusLabel: "Archivo GES 2026 · comunicación publicada",
   },
 } satisfies Record<string, ResponsiveImage>;
+
+// Fotos del showroom de Guatemala publicadas por SBG en https://sbg.com.ar/showroom-fotos/ (diciembre 2026).
+// Uso acordado para esta presentación privada dirigida a SBG.
+const sbgPhoto = (name: string, alt: string, statusLabel: string, width: number, height: number, sizes: string): ResponsiveImage => ({
+  src: `/images/${name}-1600.jpg`,
+  srcset: [480, 960, 1600].map((w) => `/images/${name}-${w}.jpg ${w}w`).join(", "),
+  sizes, alt, width, height, statusLabel,
+});
+
+export const sbgSpaceImages: ResponsiveImage[] = [
+  sbgPhoto("sbg-showroom-guatemala", "Planta baja del showroom de SBG en Guatemala, con exhibidores de producto y la grilla de iluminación en el techo", "Showroom Guatemala · Palermo Hollywood", 1600, 1000, "(max-width: 1440px) calc(100vw - 2rem), 1344px"),
+  sbgPhoto("sbg-showroom-galeria", "Circulación central del showroom de SBG, con líneas de luz que recorren el techo y ambientaciones a ambos lados", "La grilla de iluminación", 1600, 1000, "(max-width: 767px) calc(100vw - 2rem), 50vw"),
+  sbgPhoto("sbg-terraza", "Terraza del showroom de SBG con deck, mesa, sillones y vegetación", "Terraza · Showroom Guatemala", 1600, 899, "(max-width: 767px) calc(100vw - 2rem), 50vw"),
+];
+
+// Obras de premios de referencia de la escena local, tomadas del relevamiento de Bandadas
+// (programa de arte Las Naves, julio 2026). Uso interno para esta presentación privada.
+const refPhoto = (name: string, widths: number[], alt: string, statusLabel: string, width: number, height: number, wide = false): ResponsiveImage => ({
+  src: `/images/${name}-${widths[widths.length - 1]}.jpg`,
+  srcset: widths.map((w) => `/images/${name}-${w}.jpg ${w}w`).join(", "),
+  sizes: wide ? "(max-width: 767px) calc(100vw - 2rem), 50vw" : "(max-width: 767px) calc(100vw - 2rem), 33vw",
+  alt, width, height, statusLabel,
+});
+
+export const referenceImages: ResponsiveImage[] = [
+  refPhoto("ref-chomer-bairon", [480, 960, 1600], "Escultura blanca en forma de nudo frente a un edificio, con la artista Elba Bairon de pie junto a la obra", "Premio Chomer · Elba Bairon", 1600, 1066, true),
+  refPhoto("ref-azcuy-bianchi", [480, 960, 1600], "Escultura de tubos metálicos curvos en la terraza jardín de un edificio", "Premio Azcuy · Diego Bianchi", 1600, 1067, true),
+  refPhoto("ref-azcuy-bustos", [480, 960, 1600], "Hall de un edificio con el cielorraso intervenido con dibujos y un círculo azul", "Premio Azcuy · Adriana Bustos", 1600, 1067),
+  refPhoto("ref-santander-conte-mac-donell", [480, 880], "Instalación de estructuras de hilo suspendidas sobre montículos de tierra en un hall vidriado", "Premio Fundación Santander · Valeria Conte Mac Donell", 880, 586),
+  refPhoto("ref-oceana-bairon-battistelli", [480, 880], "Escultura dorada de formas orgánicas frente a la fachada vidriada de un edificio", "Oceana Puerto Madero · Elba Bairon y Leo Battistelli", 880, 586),
+];
