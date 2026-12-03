@@ -65,3 +65,20 @@ export const referenceImages: ResponsiveImage[] = [
   refPhoto("ref-santander-conte-mac-donell", [480, 880], "Instalación de estructuras de hilo suspendidas sobre montículos de tierra en un hall vidriado", "Premio Fundación Santander · Valeria Conte Mac Donell", 880, 586),
   refPhoto("ref-oceana-bairon-battistelli", [480, 880], "Escultura dorada de formas orgánicas frente a la fachada vidriada de un edificio", "Oceana Puerto Madero · Elba Bairon y Leo Battistelli", 880, 586),
 ];
+
+// Obras de referencia en el exterior, del mismo relevamiento de Bandadas (Las Naves, julio 2026).
+const abroadPhoto = (name: string, alt: string, statusLabel: string): ResponsiveImage => ({
+  src: `/images/${name}-1000.jpg`,
+  srcset: `/images/${name}-520.jpg 520w, /images/${name}-1000.jpg 1000w`,
+  sizes: "(max-width: 767px) calc(100vw - 2rem), 33vw",
+  alt, width: 1000, height: 492, statusLabel,
+});
+
+export const abroadImages: ResponsiveImage[] = [
+  abroadPhoto("ext-kapoor-chicago", "Escultura espejada de gran escala en una plaza rodeada de rascacielos, con gente caminando a su alrededor", "Anish Kapoor · Chicago"),
+  abroadPhoto("ext-bourgeois-ottawa", "Escultura monumental de una araña frente a un museo vidriado", "Louise Bourgeois · Ottawa"),
+  abroadPhoto("ext-rondinone-miami", "Torre de rocas apiladas pintadas de colores en un parque con palmeras", "Ugo Rondinone · Miami"),
+  abroadPhoto("ext-hein-nueva-york", "Instalación de columnas espejadas en un parque, con la ciudad de fondo", "Jeppe Hein · Nueva York"),
+  abroadPhoto("ext-grosse-nueva-york", "Instalación de volúmenes pintados de colores intensos entre los árboles de un parque", "Katharina Grosse · Nueva York"),
+  abroadPhoto("ext-west-viena", "Escultura violeta de formas onduladas sobre una plataforma en el agua", "Franz West · Viena"),
+];

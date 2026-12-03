@@ -17,15 +17,13 @@ const { index, status, content } = Astro.props;
   </div>
   <ol>
     {content.options.map((option) => (
-      <li class:list={{ "is-tagged": Boolean(option.tag) }}>
+      <li>
         <span class="letter" aria-hidden="true">{option.letter}</span>
         <div class="name">
-          {option.tag && <p class="tag">{option.tag}</p>}
           <h3><span class="sr">Alternativa {option.letter}: </span>{option.title}</h3>
           <p class="format">{option.format} · {option.venue}</p>
         </div>
         <div class="detail">
-          <p>{option.description}</p>
           <p class="outcome">{option.outcome}</p>
         </div>
       </li>
@@ -42,11 +40,9 @@ const { index, status, content } = Astro.props;
   .options__intro p { max-width: 38ch; margin: 0; font-size: var(--text-body-lg); color: color-mix(in srgb, var(--color-on-dark) 78%, transparent); }
   ol { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--color-on-dark); }
   li { display: grid; grid-template-columns: 3rem minmax(0,1fr); gap: 1rem; padding: 2rem 0; border-block-end: 1px solid #ffffff40; }
-  .letter { font: 400 clamp(2.5rem,6vw,5rem)/.85 var(--font-display); color: color-mix(in srgb, var(--color-on-dark) 45%, transparent); }
-  .is-tagged .letter { color: var(--color-brand); }
+  .letter { font: 400 clamp(2.5rem,6vw,5rem)/.85 var(--font-display); color: var(--color-brand); }
   h3 { margin: 0; font-size: clamp(1.75rem,3.2vw,2.75rem); line-height: 1; }
-  .tag, .format { margin: 0; font: 600 var(--text-eyebrow)/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; }
-  .tag { margin-block-end: .75rem; color: var(--color-brand); }
+  .format { margin: 0; font: 600 var(--text-eyebrow)/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; }
   .format { margin-block-start: .9rem; color: color-mix(in srgb, var(--color-on-dark) 62%, transparent); }
   .detail { grid-column: 2; display: grid; gap: 1rem; }
   .detail p { max-width: 44ch; margin: 0; color: color-mix(in srgb, var(--color-on-dark) 80%, transparent); }

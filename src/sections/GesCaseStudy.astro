@@ -17,8 +17,8 @@ const assets = [gesImages.landing, gesImages.flow, gesImages.communication];
   <ul class="capabilities">{content.capabilities.map((item) => <li>{item}</li>)}</ul>
   {content.verifiedFacts.length > 0 && <dl class="facts">{content.verifiedFacts.map((fact) => <div><dt>{fact.value}<span>{fact.label}</span></dt><dd>{fact.detail}</dd></div>)}</dl>}
   <p class="result">{content.resultNote}</p>
-  <ul class="insights">{content.insights.map((insight) => <li><h3>{insight.title}</h3><p>{insight.description}</p></li>)}</ul>
-  <p class="source">{content.sourceNote}</p>
+  {content.insights.length > 0 && <ul class="insights">{content.insights.map((insight) => <li><h3>{insight.title}</h3><p>{insight.description}</p></li>)}</ul>}
+  {content.sourceNote && <p class="source">{content.sourceNote}</p>}
   <aside class="application" aria-labelledby="ges-application-title" data-status={content.application.status}>
     <StatusBadge status={content.application.status} label="Aplicación propuesta" />
     <h3 id="ges-application-title">{content.application.data.title}</h3>

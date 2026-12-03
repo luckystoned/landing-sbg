@@ -6,9 +6,7 @@ export interface PrizeOption {
   title: string;
   format: string;
   venue: string;
-  description: string;
   outcome: string;
-  tag?: string;
 }
 
 export interface PrizeOptionsContent {
@@ -28,16 +26,8 @@ export interface ReferencesContent {
   intro: string;
   prizes: ReferencePrize[];
   closing: string;
-  note: string;
-}
-
-export interface FirstEditionContent {
-  label: string;
-  heading: string;
-  intro: string;
-  facts: Array<{ value: string; label: string; detail: string }>;
-  closing: string;
-  alternative: { title: string; description: string };
+  abroadLabel: string;
+  abroadIntro: string;
 }
 
 // Fuente: documento “PREMIO SBG A LAS ARTES · Propuesta de desarrollo” (Bandadas, diciembre 2026)
@@ -88,7 +78,8 @@ export const sbgPremio = {
         { name: 'Premio Fundación Klemm', organizer: 'Fundación Klemm', goal: 'Consolidar la escena contemporánea y apoyar a artistas con trayectoria.', work: 'Pintura, escultura e instalaciones.', result: 'Uno de los premios más tradicionales: visibilidad y legitimidad.' },
       ],
       closing: 'El Premio SBG se suma a esa conversación.',
-      note: 'Referentes independientes de la escena local. No son proyectos realizados por Bandadas.',
+      abroadLabel: 'Obras en el exterior',
+      abroadIntro: 'La misma lógica, a otra escala: obras que se volvieron parte de la identidad de los lugares que las alojan.',
     } satisfies ReferencesContent,
   },
   spaces: {
@@ -108,42 +99,43 @@ export const sbgPremio = {
   prize: {
     status: contentStatuses.proposed,
     data: {
-      name: 'Premio SBG a las Artes', displayLines: ['Premio SBG', 'a las Artes'],
-      summary: 'Una convocatoria para artistas argentinos o residentes en el país, que reconoce, exhibe y promueve la producción artística contemporánea.',
-      definition: 'El eje curatorial parte de lo que SBG conoce mejor: la materia. Obras que dialogan con la arquitectura, la superficie y el espacio, sin citar el producto de manera literal.',
+      name: 'Los Premios SBG', displayLines: ['Los Premios', 'SBG'],
+      summary: 'Convocatorias para artistas argentinos o residentes en el país, que reconocen, exhiben y promueven la producción artística contemporánea.',
+      definition: 'Un mismo nombre para distintos formatos. Cada premio parte de una premisa propia y suma obras a la Colección de Arte SBG.',
       principles: ['Arte', 'Arquitectura', 'Diseño', 'Materia', 'Espacio', 'Colección'],
       formula: ['SBG', 'ARTISTA', 'ESPACIO'],
       processSummary: 'Un jurado de referentes del arte, la cultura, el diseño y la arquitectura selecciona las obras. La primera edición sienta las bases de una iniciativa que continúa y crece.',
     } satisfies PrizeConcept,
   },
+  axes: {
+    status: contentStatuses.proposed,
+    data: {
+      label: 'Dos ejes',
+      heading: 'Italia y la materia.',
+      intro: 'Dos rasgos definen a SBG y le dan carácter propio a sus premios. Los tenemos en cuenta en cada decisión: formato, jurado, convocatoria y proyección.',
+      items: [
+        { title: 'Italia', description: 'Es parte de la historia de SBG y de su trabajo de todos los días: las firmas que representa, las ferias, los viajes. Los premios la incorporan como un vínculo cultural real: en el jurado, en una muestra o en una edición entre ambos países.' },
+        { title: 'Materialidad', description: 'SBG trabaja con la materia. Los premios la toman como punto de partida sin citar el producto de manera literal: cada edición puede nacer de una materialidad distinta.' },
+      ],
+      closing: 'Premios que solo SBG puede hacer.',
+    } satisfies EditorialContent,
+  },
   options: {
     status: contentStatuses.proposed,
     data: {
       label: 'Alternativas de premio',
-      heading: 'Cuatro formas de premiar.',
-      intro: 'Cuatro modalidades para la primera edición. Las que no se elijan ahora son líneas de desarrollo para las siguientes.',
+      heading: 'Seis formas de premiar.',
+      intro: 'Seis modalidades posibles. Pueden ser la primera edición o líneas de desarrollo para las siguientes.',
       options: [
-        { letter: 'A', title: 'Obra inédita', format: 'Premio adquisición', venue: 'Showroom Nordelta o Guatemala', description: 'Convocatoria de obras inéditas ya terminadas. La selección reúne un conjunto de piezas de calidad y reconoce las que mejor dialogan con la identidad de SBG.', outcome: 'Las obras premiadas pasan a integrar la colección de SBG.', tag: 'Recomendada para la primera edición' },
-        { letter: 'B', title: 'Proyecto site-specific', format: 'Obra para el showroom', venue: 'Showroom Nordelta o Guatemala', description: 'Convocatoria de proyectos concebidos para el showroom, en diálogo directo con su arquitectura, sus materiales y las características del espacio.', outcome: 'Una obra pensada para el lugar, que se incorpora a su identidad y permanece en él.', tag: 'La más ambiciosa' },
-        { letter: 'C', title: 'Escultura y obra tridimensional', format: 'Obra para el patio', venue: 'Patio exterior del showroom', description: 'Convocatoria de esculturas, objetos e instalaciones tridimensionales destinadas al patio exterior. Arte, arquitectura y paisaje en un mismo sector.', outcome: 'Obras de escala y materialidad diversas, que se vuelven puntos de referencia del showroom.' },
-        { letter: 'D', title: 'Intervención artística', format: 'Obra en un espacio semipúblico', venue: 'Nordelta', description: 'Convocatoria para una intervención de carácter escultórico o arquitectónico en un espacio semipúblico de Nordelta.', outcome: 'Un hito para la comunidad, que proyecta a SBG más allá del showroom.' },
+        { letter: 'A', title: 'Obra inédita', format: 'Premio adquisición', venue: 'Showroom Nordelta o Guatemala', outcome: 'Las obras premiadas pasan a integrar la colección de SBG.' },
+        { letter: 'B', title: 'Proyecto site-specific', format: 'Obra para el showroom', venue: 'Showroom Nordelta o Guatemala', outcome: 'Una obra pensada para el lugar, que se incorpora a su identidad y permanece en él.' },
+        { letter: 'C', title: 'Escultura y obra tridimensional', format: 'Obra para el patio', venue: 'Patio exterior del showroom', outcome: 'Obras de escala y materialidad diversas, que se vuelven puntos de referencia del showroom.' },
+        { letter: 'D', title: 'Intervención artística', format: 'Obra en un espacio semipúblico', venue: 'Nordelta', outcome: 'Un hito para la comunidad, que proyecta a SBG más allá del showroom.' },
+        { letter: 'E', title: 'Colección de materialidades', format: 'Una materialidad por edición', venue: 'Showrooms SBG', outcome: 'Cada edición toma una materialidad como premisa rectora. Juntas forman una colección que recorre el universo material de SBG.' },
+        { letter: 'F', title: 'Muestra en Italia', format: 'Proyección internacional', venue: 'Italia', outcome: 'El premio llega a Italia con una muestra de las obras seleccionadas.' },
       ],
       closing: 'Las modalidades no se excluyen: pueden ser ediciones sucesivas del mismo premio.',
     } satisfies PrizeOptionsContent,
-  },
-  firstEdition: {
-    status: contentStatuses.proposed,
-    data: {
-      label: 'Nuestra recomendación',
-      heading: 'Primera edición: obra inédita.',
-      intro: 'Recomendamos empezar con una convocatoria de obra inédita, terminada y tridimensional: escultura, objeto e instalación.',
-      facts: [
-        { value: '10', label: 'Artistas finalistas', detail: 'Una muestra con sus obras en el showroom de SBG Nordelta.' },
-        { value: '2', label: 'Premios adquisición', detail: 'Las obras premiadas inician la Colección de Arte SBG.' },
-      ],
-      closing: 'Una muestra de la producción contemporánea y las primeras obras de la colección.',
-      alternative: { title: 'Si la obra nace del lugar', description: 'La alternativa B es el camino para una pieza concebida para un espacio de SBG. Es la versión más ambiciosa del premio y suma una etapa de producción.' },
-    } satisfies FirstEditionContent,
   },
   jury: {
     status: contentStatuses.proposed,
@@ -153,7 +145,7 @@ export const sbgPremio = {
       intro: 'El jurado da legitimidad, calidad y proyección al premio. Reúne trayectorias distintas y amplía el alcance de la convocatoria.',
       items: [
         { title: 'SBG', description: 'Un representante de la marca.' },
-        { title: 'Bandadas', description: 'Un representante del equipo.' },
+        { title: 'Italia', description: 'Un curador italiano o un referente de la escena artística italiana.' },
         { title: 'Curaduría', description: 'Un curador o referente institucional del campo artístico.' },
         { title: 'Arte', description: 'Un artista de reconocida trayectoria.' },
         { title: 'Diseño y arquitectura', description: 'Un referente del diseño o la arquitectura. Proponemos a Cristian Mohaded.' },

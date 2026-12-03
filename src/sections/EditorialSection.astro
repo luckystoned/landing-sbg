@@ -3,15 +3,15 @@ import SectionLabel from '@/components/ui/SectionLabel.astro';
 import StatusBadge from '@/components/ui/StatusBadge.astro';
 import type { ContentStatus, ResponsiveImage } from '@/schemas/proposal';
 import type { EditorialContent } from '@/data/sbg/proposal';
-interface Props { id: string; index: string; content: EditorialContent; status: ContentStatus; tone?: 'light' | 'accent'; source?: { label: string; url: string }; photos?: ResponsiveImage[]; photoCredit?: string }
-const { id, index, content, status, tone = 'light', source, photos = [], photoCredit } = Astro.props;
+interface Props { id: string; index: string; content: EditorialContent; status: ContentStatus; tone?: 'light' | 'accent'; source?: { label: string; url: string }; photos?: ResponsiveImage[]; photoCredit?: string; hideList?: boolean }
+const { id, index, content, status, tone = 'light', source, photos = [], photoCredit, hideList = false } = Astro.props;
 ---
 <section id={id} class:list={['editorial', {'editorial--accent':tone==='accent'}]} aria-labelledby={`${id}-title`} data-status={status}>
   <header><SectionLabel {index} label={content.label} /><StatusBadge {status} label={status === 'CONFIRMED' ? 'Territorio de marca' : 'Propuesta'} /></header>
   <div class="editorial__intro"><h2 id={`${id}-title`}>{content.heading}</h2><p>{content.intro}</p></div>
   {photos.length > 0 && <div class="editorial__photos">{photos.map((photo) => <figure><img src={photo.src} srcset={photo.srcset} sizes={photo.sizes} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />{photo.statusLabel && <figcaption>{photo.statusLabel}</figcaption>}</figure>)}{photoCredit && <p class="editorial__credit">{photoCredit}</p>}</div>}
-  <ol>{content.items.map((item,index)=><li><span>{String(index+1).padStart(2,'0')}</span><h3>{item.title}</h3><p>{item.description}</p></li>)}</ol>
-  <p class="editorial__closing">{content.closing}</p>
+  {!hideList && <ol>{content.items.map((item,index)=><li><span>{String(index+1).padStart(2,'0')}</span><h3>{item.title}</h3><p>{item.description}</p></li>)}</ol>}
+  {!hideList && <p class="editorial__closing">{content.closing}</p>}
   {source && <a class="editorial__source" href={source.url}>{source.label} ↗</a>}
 </section>
 <style>

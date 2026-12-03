@@ -3,8 +3,8 @@ import EditorialHeading from "@/components/ui/EditorialHeading.astro";
 import SectionLabel from "@/components/ui/SectionLabel.astro";
 import type { ResponsiveImage } from "@/schemas/proposal";
 import type { ReferencesContent } from "@/data/sbg/premio";
-interface Props { index: string; content: ReferencesContent; images: ResponsiveImage[] }
-const { index, content, images } = Astro.props;
+interface Props { index: string; content: ReferencesContent; images: ResponsiveImage[]; abroadImages?: ResponsiveImage[] }
+const { index, content, images, abroadImages = [] } = Astro.props;
 ---
 <section id="referentes" class="refs" aria-labelledby="referentes-title">
   <header><SectionLabel {index} label={content.label} /><span class="status-badge">{content.badge}</span></header>
@@ -34,7 +34,19 @@ const { index, content, images } = Astro.props;
     ))}
   </div>
   <p class="refs__closing">{content.closing}</p>
-  <p class="refs__note">{content.note}</p>
+  {abroadImages.length > 0 && (
+    <div class="refs__abroad">
+      <div class="refs__abroad-head"><h3>{content.abroadLabel}</h3><p>{content.abroadIntro}</p></div>
+      <div class="refs__gallery refs__gallery--abroad">
+        {abroadImages.map((image) => (
+          <figure>
+            <img src={image.src} srcset={image.srcset} sizes={image.sizes} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+            {image.statusLabel && <figcaption>{image.statusLabel}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </div>
+  )}
 </section>
 <style>
   .refs { padding-inline: var(--space-gutter); background: var(--color-bg-secondary); }
@@ -55,12 +67,17 @@ const { index, content, images } = Astro.props;
   .refs__row .organizer { margin-block-start: .6rem; color: var(--color-accent); }
   .refs__row p[data-label]::before { content: attr(data-label); display: block; margin-block-end: .25rem; color: var(--color-fg-primary); }
   .refs__closing { max-width: 30ch; margin: clamp(3rem,8vw,6rem) 0 0 auto; font: 400 clamp(1.6rem,3.4vw,2.75rem)/1.1 var(--font-editorial); }
-  .refs__note { margin: 2rem 0 0; font-size: var(--text-caption); color: var(--color-fg-muted); }
+  .refs__abroad { margin-block-start: clamp(4rem,9vw,7rem); padding-block-start: 2rem; border-block-start: 1px solid var(--color-fg-primary); }
+  .refs__abroad-head { display: grid; gap: 1rem; margin-block-end: 2.5rem; }
+  .refs__abroad-head h3 { margin: 0; font-size: clamp(2rem,4vw,3.25rem); line-height: 1; }
+  .refs__abroad-head p { max-width: 40ch; margin: 0; color: var(--color-fg-muted); }
+  .refs__gallery--abroad figure img { aspect-ratio: 2/1; }
   @media (min-width: 48rem) {
     .refs__intro { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 3rem; }
     .refs__gallery { grid-template-columns: repeat(6, minmax(0,1fr)); }
     .refs__gallery figure { grid-column: span 2; }
-    .refs__gallery figure:nth-child(-n+2) { grid-column: span 3; }
+    .refs__gallery:not(.refs__gallery--abroad) figure:nth-child(-n+2) { grid-column: span 3; }
+    .refs__abroad-head { grid-template-columns: 1fr 1fr; align-items: end; gap: 3rem; }
   }
   @media (min-width: 64rem) {
     .refs__row { grid-template-columns: 1.2fr 1fr 1fr 1.2fr; gap: 2rem; align-items: baseline; }
