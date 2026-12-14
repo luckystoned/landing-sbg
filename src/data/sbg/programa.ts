@@ -114,6 +114,10 @@ export const sbgPrograma = {
       'Tiempos por etapa.',
       'Impacto comunicacional.',
     ],
+    viewsLabel: 'Así se ve',
+    teamLabel: 'Equipo de trabajo',
+    teamIntro: 'Un equipo interdisciplinario ejecuta el premio de punta a punta.',
+    team: ['Dirección de proyecto', 'Gestión y coordinación operativa', 'Soporte técnico y plataforma', 'Diseño gráfico', 'Comunicación y difusión', 'Análisis de datos', 'Coordinación de jurados y evaluación', 'Asesoramiento legal', 'Administración'],
     exampleLabel: 'Ejemplo real · Premio GES 2026',
     example: [
       { value: '106', label: 'Postulaciones', detail: 'Cada una registrada como expediente.' },

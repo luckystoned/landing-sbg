@@ -82,3 +82,10 @@ export const abroadImages: ResponsiveImage[] = [
   abroadPhoto("ext-grosse-nueva-york", "Instalación de volúmenes pintados de colores intensos entre los árboles de un parque", "Katharina Grosse · Nueva York"),
   abroadPhoto("ext-west-viena", "Escultura violeta de formas onduladas sobre una plataforma en el agua", "Franz West · Viena"),
 ];
+
+// Vistas de la plataforma Bandadas, tomadas de la presentación de Bandadas (programa de arte Las Naves, julio 2026, p. 55).
+// El tablero muestra datos ilustrativos, no resultados de una convocatoria.
+export const platformImages: ResponsiveImage[] = [
+  { src: "/images/plat-formulario-1600.jpg", srcset: [480, 960, 1600].map((w) => `/images/plat-formulario-${w}.jpg ${w}w`).join(", "), sizes: "(max-width: 767px) calc(100vw - 2rem), 60vw", alt: "Configuración del formulario de postulación en Bandadas: campos obligatorios y opcionales sobre el postulante y sobre la obra", width: 1600, height: 1047, statusLabel: "Configuración del formulario de postulación: qué se le pide a cada artista y a cada obra." },
+  { src: "/images/plat-metricas-936.jpg", srcset: [480, 936].map((w) => `/images/plat-metricas-${w}.jpg ${w}w`).join(", "), sizes: "(max-width: 767px) calc(100vw - 2rem), 40vw", alt: "Tablero de métricas de Bandadas con gráficos de visitas por día y origen de los postulantes", width: 936, height: 588, statusLabel: "Tablero de métricas: visitas por día y origen de los postulantes. Datos ilustrativos." },
+];

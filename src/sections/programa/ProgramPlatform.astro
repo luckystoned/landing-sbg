@@ -1,5 +1,6 @@
 ---
 import SectionLabel from "@/components/ui/SectionLabel.astro";
+import { platformImages } from "@/data/sbg/assets";
 import { sbgPrograma } from "@/data/sbg/programa";
 interface Props { index: string }
 const { index } = Astro.props;
@@ -12,10 +13,23 @@ const { platform } = sbgPrograma;
     <div><h3>{platform.doesLabel}</h3><ul>{platform.does.map((item) => <li>{item}</li>)}</ul></div>
     <div><h3>{platform.dataLabel}</h3><ul class="plat__data">{platform.data.map((item) => <li>{item}</li>)}</ul></div>
   </div>
+  <h3 class="plat__sub">{platform.viewsLabel}</h3>
+  <div class="plat__views">
+    {platformImages.map((image) => (
+      <figure>
+        <img src={image.src} srcset={image.srcset} sizes={image.sizes} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+        <figcaption>{image.statusLabel}</figcaption>
+      </figure>
+    ))}
+  </div>
   <h3 class="plat__example">{platform.exampleLabel}</h3>
   <dl class="plat__facts">
     {platform.example.map((fact) => <div><dt>{fact.value}<span>{fact.label}</span></dt><dd>{fact.detail}</dd></div>)}
   </dl>
+  <div class="plat__team">
+    <div><h3 class="plat__sub">{platform.teamLabel}</h3><p>{platform.teamIntro}</p></div>
+    <ol>{platform.team.map((role, i) => <li><span>{String(i + 1).padStart(2, "0")}</span>{role}</li>)}</ol>
+  </div>
   <p class="plat__potential">{platform.potential}</p>
   <p class="plat__source">{platform.source}</p>
 </section>
@@ -32,6 +46,18 @@ const { platform } = sbgPrograma;
   li { position: relative; padding: 1rem 0 1rem 1.4rem; border-block-end: 1px solid var(--line); font-size: var(--text-body-lg); line-height: 1.25; }
   li::before { content: ""; position: absolute; left: 0; top: 1.45rem; width: .55rem; height: .55rem; border: 1.5px solid var(--soft); }
   .plat__data li::before { border: 0; background: var(--color-brand); }
+  .plat__sub { margin-block-start: clamp(3.5rem,8vw,6rem); }
+  .plat__views { display: grid; gap: 2rem; margin-block-start: 1.5rem; }
+  figure { margin: 0; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  figcaption { margin-block-start: .75rem; font-size: var(--text-caption); color: var(--soft); }
+  .plat__team { display: grid; gap: 1.5rem; margin-block-start: clamp(3.5rem,8vw,6rem); }
+  .plat__team .plat__sub { margin: 0; border: 0; padding: 0; color: var(--color-brand); }
+  .plat__team p { max-width: 24ch; margin: 1rem 0 0; font: 400 clamp(1.4rem,2.4vw,2rem)/1.15 var(--font-editorial); }
+  .plat__team ol { display: grid; margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--color-on-dark); }
+  .plat__team li { display: grid; grid-template-columns: 2.5rem 1fr; align-items: baseline; padding: .9rem 0; font-size: 1rem; }
+  .plat__team li::before { content: none; }
+  .plat__team li span { font: 600 var(--text-eyebrow)/1.3 var(--font-utility); color: var(--color-brand); }
   .plat__example { margin-block-start: clamp(3.5rem,8vw,6rem); border: 0; color: var(--color-brand); }
   .plat__facts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; margin: 0; background: var(--line); border: 1px solid var(--line); }
   .plat__facts div { padding: clamp(1rem,2vw,1.5rem); background: var(--color-fg-primary); }
@@ -44,5 +70,8 @@ const { platform } = sbgPrograma;
     .plat__intro { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 3rem; }
     .plat__cols { grid-template-columns: 1fr 1fr; gap: 4rem; }
     .plat__facts { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    .plat__views { grid-template-columns: 1.55fr 1fr; align-items: start; }
+    .plat__team { grid-template-columns: 1fr 2fr; gap: 4rem; }
+    .plat__team ol { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
   }
 </style>
