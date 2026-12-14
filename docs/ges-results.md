@@ -12,6 +12,8 @@ Fuente privada: `/Users/luckystoned/Sites/bandadas/output/pdf/Bandadas_GES_2026_
 | 82,1% desde cuentas nuevas (87/106) | p. 3 | Describe cuentas creadas desde la apertura; no demuestra captación causada por la campaña. |
 | Al menos 1.778 recursos | p. 5 | Volumen documental de los tipos contados; no son aperturas ni interacciones. |
 | 45,3% de envíos en las últimas 72 horas (48/106) | pp. 2 y 4 | Base para planificar capacidad de soporte al cierre; no prueba efecto de la prórroga. |
+| 106/106 con tres fotos, memoria, presupuesto y cronograma; planos 81/106; instructivos 57/106 | pp. 5 y B01 | Usado en `/programa` para mostrar la exigencia documental. No mide calidad de las propuestas. |
+| 13 jurisdicciones argentinas (Buenos Aires, CABA y otras once) | p. 3 | Usado en `/programa` como ejemplo de dato de procedencia. Agregado, sin datos personales. |
 
 La aplicación a SBG se rotula `PROPOSED`: preparación documental, soporte al cierre, criterios previos y medición de alcance, showroom y marca. No se prometen los resultados de GES para SBG.
 

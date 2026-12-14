@@ -11,7 +11,7 @@ const { objectives } = sbgPrograma;
   <div class="obj__groups">
     {objectives.groups.map((group) => (
       <article>
-        <p class="obj__scope"><span>{group.index}</span>{group.scope}</p>
+        <p class="obj__scope"><span>{group.year}</span>{group.scope}</p>
         <h3>{group.name}</h3>
         <ul>{group.items.map((item) => <li>{item}</li>)}</ul>
       </article>

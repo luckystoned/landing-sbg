@@ -1,0 +1,55 @@
+---
+import SectionLabel from "@/components/ui/SectionLabel.astro";
+import { gesImages } from "@/data/sbg/assets";
+import { sbgPrograma } from "@/data/sbg/programa";
+interface Props { index: string }
+const { index } = Astro.props;
+const { ges } = sbgPrograma;
+const figures = [gesImages.flow, gesImages.landing].map((image, i) => ({ image, caption: ges.captions[i] }));
+---
+<section id="ges" class="pges" aria-labelledby="ges-title" data-status="CONFIRMED">
+  <header><SectionLabel {index} label={ges.label} /><span class="status-badge">Caso real</span></header>
+  <div class="pges__intro"><h2 id="ges-title">{ges.heading}</h2><p>{ges.intro}</p></div>
+  <div class="pges__cols">
+    <div>
+      <h3>{ges.filesLabel}</h3>
+      <ul class="pges__files">{ges.files.map((file) => <li><strong>{file.value}</strong><span>{file.text}</span></li>)}</ul>
+    </div>
+    <div>
+      <h3>{ges.selectionLabel}</h3>
+      <ol class="pges__steps">{ges.selection.map((step, i) => <li><span>0{i + 1}</span>{step}</li>)}</ol>
+    </div>
+  </div>
+  <div class="pges__figures">
+    {figures.map(({ image, caption }) => (
+      <figure>
+        <img src={image.src} srcset={image.srcset} sizes="(max-width: 767px) calc(100vw - 2rem), 50vw" alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+        <figcaption>{caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+<style>
+  .pges { padding-inline: var(--space-gutter); background: var(--color-bg-secondary); }
+  header { display: flex; justify-content: space-between; gap: 1rem; }
+  .pges__intro { display: grid; gap: 1.5rem; margin: clamp(3rem,7vw,6rem) 0 clamp(2.5rem,6vw,4.5rem); }
+  h2 { max-width: 13ch; margin: 0; font-size: var(--text-display-lg); line-height: .92; letter-spacing: -.04em; }
+  .pges__intro p { max-width: 38ch; margin: 0; font-size: var(--text-body-lg); color: var(--color-fg-muted); }
+  .pges__cols { display: grid; gap: 3.5rem; }
+  h3 { margin: 0; padding-block-end: 1rem; border-block-end: 1px solid var(--color-fg-primary); font: 600 var(--text-eyebrow)/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .pges__files li { display: grid; gap: .5rem; padding: 1.25rem 0; border-block-end: 1px solid var(--color-border); }
+  .pges__files strong { font: 400 clamp(2rem,4vw,3.25rem)/.95 var(--font-display); letter-spacing: -.03em; }
+  .pges__files span { max-width: 34ch; font-size: var(--text-body-lg); line-height: 1.25; }
+  .pges__steps li { display: grid; grid-template-columns: 2.5rem 1fr; align-items: baseline; padding: 1.25rem 0; border-block-end: 1px solid var(--color-border); font-size: var(--text-body-lg); line-height: 1.25; }
+  .pges__steps span { font: 600 var(--text-eyebrow)/1.3 var(--font-utility); color: var(--color-accent); }
+  .pges__figures { display: grid; gap: 2rem; margin-block-start: clamp(3rem,7vw,5rem); }
+  figure { margin: 0; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 0; border: 1px solid var(--color-border); }
+  figcaption { margin-block-start: .75rem; font-size: var(--text-caption); color: var(--color-fg-muted); }
+  @media (min-width: 48rem) {
+    .pges__intro { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 3rem; }
+    .pges__cols { grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .pges__figures { grid-template-columns: 1fr 1fr; }
+  }
+</style>

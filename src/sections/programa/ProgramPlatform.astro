@@ -1,0 +1,48 @@
+---
+import SectionLabel from "@/components/ui/SectionLabel.astro";
+import { sbgPrograma } from "@/data/sbg/programa";
+interface Props { index: string }
+const { index } = Astro.props;
+const { platform } = sbgPrograma;
+---
+<section id="plataforma" class="plat" aria-labelledby="plataforma-title" data-status="CONFIRMED">
+  <header><SectionLabel {index} label={platform.label} inverse /><span class="status-badge">Bandadas</span></header>
+  <div class="plat__intro"><h2 id="plataforma-title">{platform.heading}</h2><p>{platform.intro}</p></div>
+  <div class="plat__cols">
+    <div><h3>{platform.doesLabel}</h3><ul>{platform.does.map((item) => <li>{item}</li>)}</ul></div>
+    <div><h3>{platform.dataLabel}</h3><ul class="plat__data">{platform.data.map((item) => <li>{item}</li>)}</ul></div>
+  </div>
+  <h3 class="plat__example">{platform.exampleLabel}</h3>
+  <dl class="plat__facts">
+    {platform.example.map((fact) => <div><dt>{fact.value}<span>{fact.label}</span></dt><dd>{fact.detail}</dd></div>)}
+  </dl>
+  <p class="plat__potential">{platform.potential}</p>
+  <p class="plat__source">{platform.source}</p>
+</section>
+<style>
+  .plat { padding-inline: var(--space-gutter); background: var(--color-fg-primary); color: var(--color-on-dark); --line: #ffffff24; --soft: color-mix(in srgb, var(--color-on-dark) 65%, transparent); }
+  header { display: flex; justify-content: space-between; gap: 1rem; }
+  header .status-badge { color: var(--color-brand); }
+  .plat__intro { display: grid; gap: 1.5rem; margin: clamp(3rem,7vw,6rem) 0 clamp(2.5rem,6vw,4.5rem); }
+  h2 { max-width: 12ch; margin: 0; font-size: var(--text-display-lg); line-height: .92; letter-spacing: -.04em; }
+  .plat__intro p { max-width: 38ch; margin: 0; font-size: var(--text-body-lg); color: color-mix(in srgb, var(--color-on-dark) 78%, transparent); }
+  .plat__cols { display: grid; gap: 3rem; }
+  h3 { margin: 0; padding-block-end: 1rem; border-block-end: 1px solid var(--color-on-dark); font: 600 var(--text-eyebrow)/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { position: relative; padding: 1rem 0 1rem 1.4rem; border-block-end: 1px solid var(--line); font-size: var(--text-body-lg); line-height: 1.25; }
+  li::before { content: ""; position: absolute; left: 0; top: 1.45rem; width: .55rem; height: .55rem; border: 1.5px solid var(--soft); }
+  .plat__data li::before { border: 0; background: var(--color-brand); }
+  .plat__example { margin-block-start: clamp(3.5rem,8vw,6rem); border: 0; color: var(--color-brand); }
+  .plat__facts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; margin: 0; background: var(--line); border: 1px solid var(--line); }
+  .plat__facts div { padding: clamp(1rem,2vw,1.5rem); background: var(--color-fg-primary); }
+  dt { font: 400 clamp(2rem,4.4vw,3.75rem)/1 var(--font-display); letter-spacing: -.03em; }
+  dt span { display: block; margin-block-start: 1rem; font: 600 var(--text-caption)/1.4 var(--font-utility); letter-spacing: .04em; text-transform: uppercase; }
+  dd { margin: .6rem 0 0; font-size: var(--text-caption); color: var(--soft); }
+  .plat__potential { max-width: 26ch; margin: clamp(3rem,7vw,5rem) 0 0; font: 400 clamp(1.6rem,3vw,2.6rem)/1.12 var(--font-editorial); }
+  .plat__source { max-width: 60ch; margin: 2rem 0 0; font-size: var(--text-caption); color: var(--soft); }
+  @media (min-width: 48rem) {
+    .plat__intro { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 3rem; }
+    .plat__cols { grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .plat__facts { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  }
+</style>

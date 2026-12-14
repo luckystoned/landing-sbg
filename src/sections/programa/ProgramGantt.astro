@@ -1,7 +1,7 @@
 ---
 import SectionLabel from "@/components/ui/SectionLabel.astro";
 import SbgPattern from "@/components/brand/SbgPattern.astro";
-import { sbgPrograma, programMonths } from "@/data/sbg/programa";
+import { sbgPrograma, programMonths, type ProgramTaskDetail } from "@/data/sbg/programa";
 interface Props { index: string }
 const { index } = Astro.props;
 const { gantt } = sbgPrograma;
@@ -21,14 +21,22 @@ const range = (start: number, span: number) => span === 1 ? programMonths[start]
       <div class="gantt__track gantt__track--head">{programMonths.map((month) => <span>{month}</span>)}</div>
     </div>
     <ol class="gantt__tasks">
-      {gantt.tasks.map((task) => (
-        <li class="gantt__row">
-          <span class="gantt__name">{task.label}<span class="sr">: {range(task.start, task.span)}</span></span>
-          <div class="gantt__track" aria-hidden="true">
-            <span class="gantt__bar" style={`grid-column:${task.start + 1} / span ${task.span};--bar:${task.color}`}></span>
-          </div>
-        </li>
-      ))}
+      {gantt.tasks.map((task) => {
+        const row = (
+          <Fragment>
+            <span class="gantt__name">{task.label}<span class="sr">: {range(task.start, task.span)}</span>{task.detail && <i class="gantt__plus" aria-hidden="true"></i>}</span>
+            <div class="gantt__track" aria-hidden="true">
+              <span class="gantt__bar" style={`grid-column:${task.start + 1} / span ${task.span};--bar:${task.color}`}></span>
+            </div>
+          </Fragment>
+        );
+        return task.detail ? (
+          <li><details style={`--bar:${task.color}`}>
+            <summary class="gantt__row">{row}</summary>
+            <div class="gantt__detail">{(task.detail as ProgramTaskDetail[]).map((group) => (<div>{group.title && <h3>{group.title}</h3>}<ul>{group.items.map((line) => <li>{line}</li>)}</ul></div>))}</div>
+          </details></li>
+        ) : <li class="gantt__row">{row}</li>;
+      })}
     </ol>
     <div class="gantt__row gantt__row--milestone">
       <span class="gantt__name">Hito<span class="sr">: {gantt.milestone.label}, {programMonths[gantt.milestone.month]}</span></span>
@@ -40,13 +48,12 @@ const range = (start: number, span: number) => span === 1 ? programMonths[start]
       <span class="gantt__name gantt__name--invest">{gantt.investmentLabel}</span>
       <ol class="gantt__track gantt__payments">
         {gantt.payments.map((payment, month) => (
-          <li><span class="sr">{programMonths[month]}: </span><small>{payment.label ?? "USD"}</small><b>{payment.label ? `USD ${payment.amount}` : payment.amount}</b></li>
+          <li><small>{payment.label ?? programMonths[month]}</small><b><i>USD</i>{payment.amount}</b></li>
         ))}
       </ol>
     </div>
   </div>
 
-  <p class="gantt__total"><span>{gantt.total.label}</span><strong>{gantt.total.amount}</strong></p>
 </section>
 <style>
   .gantt { position: relative; isolation: isolate; padding-inline: var(--space-gutter); background: var(--color-fg-primary); color: var(--color-on-dark); --line: #ffffff24; --cols: repeat(6, minmax(0, 1fr)); }
@@ -72,18 +79,28 @@ const range = (start: number, span: number) => span === 1 ? programMonths[start]
   .gantt__milestone i { width: .6rem; height: .6rem; background: var(--color-brand); transform: rotate(45deg); flex: none; }
   .gantt__row--invest { padding-block: 1.25rem; border-block-end: 1px solid var(--color-on-dark); }
   .gantt__name--invest { color: var(--color-brand); }
-  .gantt__payments { margin: 0; padding: 0; list-style: none; align-items: end; background-image: none; }
-  .gantt__payments li { display: grid; gap: .3rem; padding-inline-start: .4rem; border-inline-start: 1px solid var(--line); min-width: 0; }
-  .gantt__payments small { font: 600 .6rem/1.2 var(--font-utility); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-on-dark) 60%, transparent); }
-  .gantt__payments b { font: 400 clamp(1.05rem,2.6vw,2.25rem)/1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
-  .gantt__total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; max-width: none; margin: clamp(2.5rem,6vw,4rem) 0 0; }
-  .gantt__total span { font: 600 var(--text-eyebrow)/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; color: color-mix(in srgb, var(--color-on-dark) 65%, transparent); }
-  .gantt__total strong { font: 400 clamp(3.5rem,11vw,8.5rem)/.85 var(--font-display); letter-spacing: -.04em; color: var(--color-brand); }
+  .gantt__payments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 0; min-height: 0; margin: 0; padding: 0; list-style: none; align-items: end; background-image: none; }
+  .gantt__payments li { display: grid; gap: .45rem; padding-inline: .75rem .5rem; border-inline-start: 1px solid var(--line); min-width: 0; }
+  .gantt__payments small { font: 600 .65rem/1.2 var(--font-utility); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-on-dark) 60%, transparent); }
+  .gantt__payments b { display: flex; align-items: baseline; gap: .35rem; font: 400 clamp(1.6rem,2.4vw,2.1rem)/1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
+  .gantt__payments b i { font: 600 .62rem/1 var(--font-utility); letter-spacing: .08em; color: color-mix(in srgb, var(--color-on-dark) 60%, transparent); }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary:hover .gantt__name, details[open] > summary .gantt__name { color: var(--bar); }
+  details > summary:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  .gantt__name { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+  .gantt__plus { position: relative; flex: none; width: .7rem; height: .7rem; align-self: center; }
+  .gantt__plus::before, .gantt__plus::after { content: ""; position: absolute; inset: 50% 0 auto; height: 1.5px; background: currentColor; transform: translateY(-50%); }
+  .gantt__plus::after { transform: translateY(-50%) rotate(90deg); transition: transform .2s; }
+  details[open] .gantt__plus::after { transform: translateY(-50%) rotate(0deg); }
+  .gantt__detail { display: grid; gap: 1.5rem; padding: 1.1rem 0 1.5rem 1rem; border-inline-start: 3px solid var(--bar); border-block-end: 1px solid var(--line); }
+  .gantt__detail h3 { margin: 0 0 .75rem; font: 600 .68rem/1.2 var(--font-utility); letter-spacing: .08em; text-transform: uppercase; color: var(--bar); }
+  .gantt__detail ul { display: grid; gap: .55rem 2.5rem; margin: 0; padding: 0; list-style: none; }
+  .gantt__detail li { position: relative; padding-inline-start: 1rem; font-size: .95rem; line-height: 1.4; color: color-mix(in srgb, var(--color-on-dark) 82%, transparent); }
+  .gantt__detail li::before { content: ""; position: absolute; left: 0; top: .6em; width: .35rem; height: .35rem; background: var(--bar); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (max-width: 47.99rem) {
     .gantt__milestone { grid-column: 1 / -1 !important; justify-self: end; padding-inline: 0; }
-    .gantt__payments li:first-child small { font-size: .5rem; letter-spacing: .02em; }
-    .gantt__payments li:first-child b { font-size: .8rem; }
   }
   @media (min-width: 48rem) {
     .gantt__intro { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 3rem; }
@@ -92,5 +109,7 @@ const range = (start: number, span: number) => span === 1 ? programMonths[start]
     .gantt__track { min-height: 2.25rem; }
     .gantt__bar { height: 1.9rem; }
     .gantt__row--invest { align-items: end; }
+    .gantt__payments { grid-template-columns: var(--cols); gap: 0; }
+    .gantt__detail ul { grid-template-columns: 1fr 1fr; }
   }
 </style>

@@ -1,11 +1,13 @@
 ---
-// Página interna: cronograma, inversión, objetivos, referentes, premios y jurado del programa.
+// Página interna: cronograma e inversión, premios y jurado, objetivos, plataforma, caso GES y referentes.
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProgramHero from '@/sections/programa/ProgramHero.astro';
 import ProgramGantt from '@/sections/programa/ProgramGantt.astro';
 import ProgramObjectives from '@/sections/programa/ProgramObjectives.astro';
 import ProgramReferences from '@/sections/programa/ProgramReferences.astro';
 import ProgramAwards from '@/sections/programa/ProgramAwards.astro';
+import ProgramPlatform from '@/sections/programa/ProgramPlatform.astro';
+import ProgramGes from '@/sections/programa/ProgramGes.astro';
 import FinalCta from '@/sections/FinalCta.astro';
 import { sbgPrograma } from '@/data/sbg/programa';
 import { programMetadata } from '@/seo/metadata';
@@ -16,9 +18,11 @@ const schema = buildWebPageSchema({name:programMetadata.title,description:progra
   <main id="content" class="mx-auto max-w-content">
     <ProgramHero />
     <ProgramGantt index="01" />
-    <ProgramObjectives index="02" />
-    <ProgramReferences index="03" />
-    <ProgramAwards index="04" />
+    <ProgramAwards index="02" />
+    <ProgramObjectives index="03" />
+    <ProgramPlatform index="04" />
+    <ProgramGes index="05" />
+    <ProgramReferences index="06" />
     <FinalCta brand closing={sbgPrograma.closing} copy={{meta:'Propuesta privada · Programa',discussion:'Fecha de inicio · sede · premios · jurado · alcance en Nordelta'}} />
   </main>
 </BaseLayout>
