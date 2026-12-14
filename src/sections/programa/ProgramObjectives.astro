@@ -1,0 +1,41 @@
+---
+import SectionLabel from "@/components/ui/SectionLabel.astro";
+import { sbgPrograma } from "@/data/sbg/programa";
+interface Props { index: string }
+const { index } = Astro.props;
+const { objectives } = sbgPrograma;
+---
+<section id="objetivos" class="obj" aria-labelledby="objetivos-title" data-status="PROPOSED">
+  <header><SectionLabel {index} label={objectives.label} /><span class="status-badge">Propuesta</span></header>
+  <div class="obj__intro"><h2 id="objetivos-title">{objectives.heading}</h2><p>{objectives.intro}</p></div>
+  <div class="obj__groups">
+    {objectives.groups.map((group) => (
+      <article>
+        <p class="obj__scope"><span>{group.index}</span>{group.scope}</p>
+        <h3>{group.name}</h3>
+        <ul>{group.items.map((item) => <li>{item}</li>)}</ul>
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+  .obj { padding-inline: var(--space-gutter); background: var(--color-bg-secondary); }
+  header { display: flex; justify-content: space-between; gap: 1rem; }
+  .obj__intro { display: grid; gap: 1.5rem; margin: clamp(3rem,7vw,6rem) 0 clamp(2.5rem,6vw,4.5rem); }
+  h2 { max-width: 12ch; margin: 0; font-size: var(--text-display-lg); line-height: .92; letter-spacing: -.04em; }
+  .obj__intro p { max-width: 38ch; margin: 0; font-size: var(--text-body-lg); color: var(--color-fg-muted); }
+  .obj__groups { display: grid; border-block-start: 1px solid var(--color-fg-primary); }
+  article { padding: 2rem 0; border-block-end: 1px solid var(--color-border); }
+  .obj__scope { display: flex; gap: .9rem; margin: 0; font: 600 var(--text-eyebrow)/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; color: var(--color-fg-muted); }
+  .obj__scope span { color: var(--color-accent); }
+  h3 { margin: 1rem 0 1.5rem; font-size: clamp(2.5rem,5vw,4.25rem); line-height: .95; letter-spacing: -.03em; }
+  ul { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; }
+  li { position: relative; padding-inline-start: 1.4rem; max-width: 30ch; font-size: var(--text-body-lg); line-height: 1.3; }
+  li::before { content: ""; position: absolute; left: 0; top: .5em; width: .6rem; height: .6rem; background: var(--color-brand); }
+  @media (min-width: 48rem) {
+    .obj__intro { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 3rem; }
+    .obj__groups { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    article { padding: 2rem 2rem 2.5rem 0; border-block-end: 0; }
+    article + article { padding-inline-start: 2rem; border-inline-start: 1px solid var(--color-border); }
+  }
+</style>

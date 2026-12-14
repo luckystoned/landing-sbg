@@ -1,0 +1,47 @@
+---
+import SectionLabel from "@/components/ui/SectionLabel.astro";
+import { referenceImages, abroadImages } from "@/data/sbg/assets";
+import { sbgPrograma } from "@/data/sbg/programa";
+interface Props { index: string }
+const { index } = Astro.props;
+const { references } = sbgPrograma;
+const groups = [
+  { label: references.localLabel, images: referenceImages },
+  { label: references.abroadLabel, images: abroadImages },
+];
+---
+<section id="referencias" class="pref" aria-labelledby="referencias-title">
+  <header><SectionLabel {index} label={references.label} /><span class="status-badge">Referentes</span></header>
+  <div class="pref__intro"><h2 id="referencias-title">{references.heading}</h2><p>{references.intro}</p></div>
+  {groups.map((group) => (
+    <div class="pref__group">
+      <h3>{group.label}</h3>
+      <div class="pref__grid">
+        {group.images.map((image) => (
+          <figure>
+            <img src={image.src} srcset={image.srcset} sizes="(max-width: 767px) calc(100vw - 2rem), 33vw" alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+            {image.statusLabel && <figcaption>{image.statusLabel}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </div>
+  ))}
+</section>
+<style>
+  .pref { padding-inline: var(--space-gutter); background: #eee6dd; }
+  header { display: flex; justify-content: space-between; gap: 1rem; }
+  .pref__intro { display: grid; gap: 1.5rem; margin: clamp(3rem,7vw,6rem) 0 clamp(2rem,5vw,3.5rem); }
+  h2 { max-width: 13ch; margin: 0; font-size: var(--text-display-lg); line-height: .92; letter-spacing: -.04em; }
+  .pref__intro p { max-width: 38ch; margin: 0; font-size: var(--text-body-lg); color: var(--color-fg-muted); }
+  .pref__group { padding-block-start: 1.5rem; border-block-start: 1px solid var(--color-fg-primary); }
+  .pref__group + .pref__group { margin-block-start: clamp(3rem,7vw,5rem); }
+  h3 { margin: 0 0 1.5rem; font-size: clamp(2rem,4vw,3.25rem); line-height: 1; }
+  .pref__grid { display: grid; gap: 1.5rem 1rem; }
+  figure { margin: 0; min-width: 0; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; background: var(--color-border); }
+  figcaption { padding-top: .6rem; font: 500 .7rem/1.4 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; }
+  @media (min-width: 48rem) {
+    .pref__intro { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 3rem; }
+    .pref__grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+import SectionLabel from "@/components/ui/SectionLabel.astro";
+import { sbgPrograma } from "@/data/sbg/programa";
+interface Props { index: string }
+const { index } = Astro.props;
+const { awards } = sbgPrograma;
+---
+<section id="premios" class="aw" aria-labelledby="premios-title" data-status="PROPOSED">
+  <header><SectionLabel {index} label={awards.label} /><span class="status-badge">Propuesta</span></header>
+  <div class="aw__intro"><h2 id="premios-title">{awards.heading}</h2><p>{awards.intro}</p></div>
+  <div class="aw__cols">
+    <div>
+      <h3>{awards.prizesLabel}</h3>
+      <ol class="aw__prizes">
+        {awards.prizes.map((prize) => (
+          <li><span>{prize.name}</span><strong>{prize.amount}{prize.note && <small>{prize.note}</small>}</strong></li>
+        ))}
+      </ol>
+      <p class="aw__sum"><span>{awards.prizesTotal.label}</span><strong>{awards.prizesTotal.amount}</strong></p>
+    </div>
+    <div>
+      <h3>{awards.juryLabel}</h3>
+      <ol class="aw__jury">
+        {awards.jury.map((member, i) => <li><span>0{i + 1}</span>{member}</li>)}
+      </ol>
+      <p class="aw__sum"><span>{awards.juryFee.label}</span><strong>{awards.juryFee.amount}<small>{awards.juryFee.note}</small></strong></p>
+    </div>
+  </div>
+</section>
+<style>
+  .aw { padding-inline: var(--space-gutter); background: var(--color-bg-secondary); }
+  header { display: flex; justify-content: space-between; gap: 1rem; }
+  .aw__intro { display: grid; gap: 1.5rem; margin: clamp(3rem,7vw,6rem) 0 clamp(2.5rem,6vw,4.5rem); }
+  h2 { max-width: 12ch; margin: 0; font-size: var(--text-display-lg); line-height: .92; letter-spacing: -.04em; }
+  .aw__intro p { max-width: 38ch; margin: 0; font-size: var(--text-body-lg); color: var(--color-fg-muted); }
+  .aw__cols { display: grid; gap: 3.5rem; }
+  h3 { margin: 0; padding-block-end: 1rem; border-block-end: 1px solid var(--color-fg-primary); font: 600 var(--text-eyebrow)/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  .aw__prizes li { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 0; border-block-end: 1px solid var(--color-border); }
+  .aw__prizes span { max-width: 16ch; font-size: var(--text-body-lg); line-height: 1.2; }
+  .aw__prizes strong, .aw__sum strong { display: grid; justify-items: end; font: 400 clamp(2.25rem,5vw,4rem)/.9 var(--font-display); letter-spacing: -.03em; white-space: nowrap; }
+  small { margin-block-start: .5rem; font: 600 .65rem/1.2 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; color: var(--color-fg-muted); }
+  .aw__jury li { display: grid; grid-template-columns: 2.5rem 1fr; align-items: baseline; padding: 1.25rem 0; border-block-end: 1px solid var(--color-border); font-size: var(--text-body-lg); line-height: 1.2; }
+  .aw__jury span { font: 600 var(--text-eyebrow)/1.3 var(--font-utility); color: var(--color-accent); }
+  .aw__sum { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; max-width: none; margin: 1.5rem 0 0; }
+  .aw__sum span { font: 600 var(--text-eyebrow)/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; color: var(--color-fg-muted); }
+  .aw__sum strong { color: var(--color-accent); }
+  @media (min-width: 48rem) {
+    .aw__intro { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 3rem; }
+    .aw__cols { grid-template-columns: 1fr 1fr; gap: 4rem; }
+  }
+</style>

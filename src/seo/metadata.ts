@@ -22,3 +22,11 @@ export const v1Metadata: PageMetadata = {
   ogType: "website",
   twitterCard: "summary",
 };
+
+export const programMetadata: PageMetadata = {
+  title: "Programa SBG a las Artes | Cronograma, inversión y objetivos",
+  description: "Propuesta privada de Bandadas para SBG: cronograma de seis meses, inversión, premios, jurado y objetivos del programa en Guatemala, Nordelta y el mundo.",
+  canonicalPath: "/programa/",
+  ogType: "website",
+  twitterCard: "summary",
+};

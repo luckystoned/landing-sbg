@@ -1,0 +1,24 @@
+---
+import SbgLogo from "@/components/brand/SbgLogo.astro";
+interface Props { current: "propuesta" | "programa" }
+const { current } = Astro.props;
+const links = [
+  { id: "propuesta", label: "Propuesta", href: "/" },
+  { id: "programa", label: "Programa", href: "/programa/" },
+];
+---
+<header class="brand-header">
+  <p class="brand-header__brand"><SbgLogo label="SBG" /><span>× Bandadas</span></p>
+  <nav aria-label="Secciones de la propuesta">
+    {links.map((link) => <a href={link.href} aria-current={link.id === current ? "page" : undefined}>{link.label}</a>)}
+  </nav>
+</header>
+<style>
+  .brand-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-fg-primary); }
+  .brand-header__brand { display: flex; align-items: center; gap: .9rem; margin: 0; font: 600 .7rem/1.4 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; }
+  nav { display: flex; gap: .35rem; }
+  a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 .9rem; border: 1px solid transparent; color: var(--color-fg-primary); text-decoration: none; font: 600 .7rem/1 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; }
+  a:hover { border-color: var(--color-fg-primary); }
+  a[aria-current="page"] { background: var(--color-fg-primary); color: var(--color-on-dark); }
+  @media (max-width: 26rem) { .brand-header__brand span { display: none; } }
+</style>
