@@ -9,6 +9,7 @@ import ProgramReferences from '@/sections/programa/ProgramReferences.astro';
 import ProgramAwards from '@/sections/programa/ProgramAwards.astro';
 import ProgramPlatform from '@/sections/programa/ProgramPlatform.astro';
 import ProgramGes from '@/sections/programa/ProgramGes.astro';
+import ProgramGesFinalists from '@/sections/programa/ProgramGesFinalists.astro';
 import FinalCta from '@/sections/FinalCta.astro';
 import { sbgPrograma } from '@/data/sbg/programa';
 import { programMetadata } from '@/seo/metadata';
@@ -24,7 +25,8 @@ const schema = buildWebPageSchema({name:programMetadata.title,description:progra
     <ProgramCommunication index="04" />
     <ProgramPlatform index="05" />
     <ProgramGes index="06" />
-    <ProgramReferences index="07" />
+    <ProgramGesFinalists index="07" />
+    <ProgramReferences index="08" />
     <FinalCta brand closing={sbgPrograma.closing} copy={{meta:'Propuesta privada · Programa',discussion:'Fecha de inicio · sede · premios · jurado · alcance en Nordelta'}} />
   </main>
 </BaseLayout>

@@ -1,0 +1,59 @@
+---
+import SectionLabel from "@/components/ui/SectionLabel.astro";
+import { sbgPrograma } from "@/data/sbg/programa";
+interface Props { index: string }
+const { index } = Astro.props;
+const { finalists } = sbgPrograma;
+const image = (slug: string, variant: string) => ({
+  src: `/images/ges-fin-${slug}-${variant}-1280.jpg`,
+  srcset: [640, 1280].map((width) => `/images/ges-fin-${slug}-${variant}-${width}.jpg ${width}w`).join(", "),
+});
+---
+<section id="finalistas" class="fin" aria-labelledby="finalistas-title" data-status="CONFIRMED">
+  <header class="fin__top"><SectionLabel {index} label={finalists.label} inverse /><span class="status-badge">Caso real</span></header>
+  <div class="fin__intro"><h2 id="finalistas-title">{finalists.heading}</h2><p>{finalists.intro}</p></div>
+  <div class="fin__list">
+    {finalists.items.map((item) => (
+      <article>
+        <div class="fin__media">
+          {["a", "b"].map((variant, i) => (
+            <img {...image(item.slug, variant)} sizes="(max-width: 767px) calc(100vw - 2rem), 50vw" alt={item.alts[i]} width="1280" height="720" loading="lazy" decoding="async" />
+          ))}
+        </div>
+        <div class="fin__copy">
+          <div>
+            <p class="fin__tag">{finalists.tag}</p>
+            <h3>{item.work}</h3>
+            <p class="fin__artist">{item.artist}<span>{item.handle}</span></p>
+          </div>
+          <p class="fin__concept">{item.concept}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="fin__source">{finalists.source}</p>
+</section>
+<style>
+  .fin { padding-inline: var(--space-gutter); background: var(--color-fg-primary); color: var(--color-on-dark); --line: #ffffff24; --soft: color-mix(in srgb, var(--color-on-dark) 72%, transparent); }
+  .fin__top { display: flex; justify-content: space-between; gap: 1rem; }
+  .fin__top .status-badge { color: var(--color-brand); }
+  .fin__intro { display: grid; gap: 1.5rem; margin: clamp(3rem,7vw,6rem) 0 clamp(2.5rem,6vw,4.5rem); }
+  h2 { max-width: 12ch; margin: 0; font-size: var(--text-display-lg); line-height: .92; letter-spacing: -.04em; }
+  .fin__intro p { max-width: 38ch; margin: 0; font-size: var(--text-body-lg); color: var(--soft); }
+  .fin__list { display: grid; border-block-start: 1px solid var(--color-on-dark); }
+  article { display: grid; gap: 1.75rem; padding-block: clamp(2rem,5vw,3.5rem); border-block-end: 1px solid var(--line); }
+  .fin__media { display: grid; gap: .5rem; }
+  img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #fff; }
+  .fin__copy { display: grid; gap: 1.5rem; }
+  .fin__tag { margin: 0 0 .9rem; font: 600 var(--text-eyebrow)/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; color: var(--color-brand); }
+  h3 { margin: 0; font: 400 clamp(2.25rem,5vw,4rem)/.95 var(--font-display); letter-spacing: -.03em; }
+  .fin__artist { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .9rem; margin: 1rem 0 0; font-size: var(--text-body-lg); }
+  .fin__artist span { font-size: var(--text-body); color: var(--soft); }
+  .fin__concept { max-width: 62ch; margin: 0; line-height: 1.5; color: var(--soft); }
+  .fin__source { max-width: none; margin: 0; padding-block: 1.5rem clamp(2rem,5vw,3.5rem); font-size: var(--text-caption); color: var(--soft); }
+  @media (min-width: 48rem) {
+    .fin__intro { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 3rem; }
+    .fin__media { grid-template-columns: 1fr 1fr; }
+    .fin__copy { grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: start; }
+  }
+</style>
