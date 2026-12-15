@@ -18,23 +18,37 @@ const range = (start: number, span: number) => span === 1 ? programMonths[start]
   <div class="gantt__chart">
     <div class="gantt__row gantt__row--head" aria-hidden="true">
       <span class="gantt__name">Etapa</span>
-      <div class="gantt__track gantt__track--head">{programMonths.map((month) => <span>{month}</span>)}</div>
+      <span class="gantt__track gantt__track--head">{programMonths.map((month) => <span>{month}</span>)}</span>
     </div>
     <ol class="gantt__tasks">
-      {gantt.tasks.map((task) => {
+      {gantt.tasks.map((task, n) => {
         const row = (
           <Fragment>
-            <span class="gantt__name">{task.label}<span class="sr">: {range(task.start, task.span)}</span>{task.detail && <i class="gantt__plus" aria-hidden="true"></i>}</span>
-            <div class="gantt__track" aria-hidden="true">
+            <span class="gantt__name">{task.label}<span class="sr">: {range(task.start, task.span)}{task.detail && ". Ver alcance"}</span>{task.detail && <i class="gantt__plus" aria-hidden="true"></i>}</span>
+            <span class="gantt__track" aria-hidden="true">
               <span class="gantt__bar" style={`grid-column:${task.start + 1} / span ${task.span};--bar:${task.color}`}></span>
-            </div>
+            </span>
           </Fragment>
         );
         return task.detail ? (
-          <li><details style={`--bar:${task.color}`}>
-            <summary class="gantt__row">{row}</summary>
-            <div class="gantt__detail">{(task.detail as ProgramTaskDetail[]).map((group) => (<div>{group.title && <h3>{group.title}</h3>}<ul>{group.items.map((line) => <li>{line}</li>)}</ul></div>))}</div>
-          </details></li>
+          <li style={`--bar:${task.color}`}>
+            <button type="button" class="gantt__row gantt__open" popovertarget={`etapa-${n}`}>{row}</button>
+            <div popover id={`etapa-${n}`} class="gmodal" role="dialog" aria-labelledby={`etapa-${n}-title`}>
+              <header>
+                <p>{range(task.start, task.span)}</p>
+                <h3 id={`etapa-${n}-title`}>{task.label}</h3>
+                <button type="button" class="gmodal__close" popovertarget={`etapa-${n}`} popovertargetaction="hide" aria-label="Cerrar"></button>
+              </header>
+              {(task.detail as ProgramTaskDetail[]).map((group) => (
+                <div class="gmodal__group">
+                  {group.title && <h4>{group.title}</h4>}
+                  {group.intro && <p class="gmodal__intro">{group.intro}</p>}
+                  <ul>{group.items.map((line) => <li>{line}</li>)}</ul>
+                  {group.note && <p class="gmodal__note">{group.note}</p>}
+                </div>
+              ))}
+            </div>
+          </li>
         ) : <li class="gantt__row">{row}</li>;
       })}
     </ol>
@@ -84,20 +98,30 @@ const range = (start: number, span: number) => span === 1 ? programMonths[start]
   .gantt__payments small { font: 600 .65rem/1.2 var(--font-utility); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-on-dark) 60%, transparent); }
   .gantt__payments b { display: flex; align-items: baseline; gap: .35rem; font: 400 clamp(1.6rem,2.4vw,2.1rem)/1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
   .gantt__payments b i { font: 600 .62rem/1 var(--font-utility); letter-spacing: .08em; color: color-mix(in srgb, var(--color-on-dark) 60%, transparent); }
-  details > summary { list-style: none; cursor: pointer; }
-  details > summary::-webkit-details-marker { display: none; }
-  details > summary:hover .gantt__name, details[open] > summary .gantt__name { color: var(--bar); }
-  details > summary:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  .gantt__open { width: 100%; margin: 0; border: 0; border-block-end: 1px solid var(--line); background: none; color: inherit; text-align: start; cursor: pointer; }
+  .gantt__open:hover .gantt__name { color: var(--bar); }
+  .gantt__open:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
   .gantt__name { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
   .gantt__plus { position: relative; flex: none; width: .7rem; height: .7rem; align-self: center; }
   .gantt__plus::before, .gantt__plus::after { content: ""; position: absolute; inset: 50% 0 auto; height: 1.5px; background: currentColor; transform: translateY(-50%); }
-  .gantt__plus::after { transform: translateY(-50%) rotate(90deg); transition: transform .2s; }
-  details[open] .gantt__plus::after { transform: translateY(-50%) rotate(0deg); }
-  .gantt__detail { display: grid; gap: 1.5rem; padding: 1.1rem 0 1.5rem 1rem; border-inline-start: 3px solid var(--bar); border-block-end: 1px solid var(--line); }
-  .gantt__detail h3 { margin: 0 0 .75rem; font: 600 .68rem/1.2 var(--font-utility); letter-spacing: .08em; text-transform: uppercase; color: var(--bar); }
-  .gantt__detail ul { display: grid; gap: .55rem 2.5rem; margin: 0; padding: 0; list-style: none; }
-  .gantt__detail li { position: relative; padding-inline-start: 1rem; font-size: .95rem; line-height: 1.4; color: color-mix(in srgb, var(--color-on-dark) 82%, transparent); }
-  .gantt__detail li::before { content: ""; position: absolute; left: 0; top: .6em; width: .35rem; height: .35rem; background: var(--bar); }
+  .gantt__plus::after { transform: translateY(-50%) rotate(90deg); }
+  .gmodal { inset: 0; width: min(46rem, calc(100vw - 1.5rem)); max-height: min(88dvh, 52rem); margin: auto; padding: 0 clamp(1.25rem,4vw,2.5rem) clamp(1.5rem,4vw,2.5rem); border: 0; border-block-start: 6px solid var(--bar); background: var(--color-bg-primary); color: var(--color-fg-primary); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 2rem 5rem #00000066; }
+  .gmodal::backdrop { background: #000000b3; }
+  .gmodal header { position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; padding: clamp(1.25rem,3vw,2rem) 0 1rem; background: var(--color-bg-primary); border-block-end: 1px solid var(--color-fg-primary); }
+  .gmodal header p { grid-column: 1; margin: 0; font: 600 var(--text-eyebrow)/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; color: var(--color-accent); }
+  .gmodal h3 { grid-column: 1; margin: 0; font: 400 clamp(1.75rem,4vw,2.75rem)/1 var(--font-display); letter-spacing: -.03em; }
+  .gmodal__close { grid-column: 2; grid-row: 1 / span 2; align-self: start; position: relative; width: 2.75rem; height: 2.75rem; border: 1px solid var(--color-fg-primary); background: none; color: inherit; cursor: pointer; }
+  .gmodal__close::before, .gmodal__close::after { content: ""; position: absolute; inset: 50% 25% auto; height: 1.5px; background: currentColor; transform: rotate(45deg); }
+  .gmodal__close::after { transform: rotate(-45deg); }
+  .gmodal__close:hover { background: var(--color-fg-primary); color: var(--color-bg-primary); }
+  .gmodal__group { padding-block-start: 1.5rem; }
+  .gmodal__group + .gmodal__group { margin-block-start: 1.75rem; border-block-start: 1px solid var(--color-border); }
+  .gmodal h4 { margin: 0 0 .75rem; font: 600 var(--text-eyebrow)/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; }
+  .gmodal__intro { max-width: none; margin: 0 0 1.25rem; font-size: var(--text-body-lg); line-height: 1.35; }
+  .gmodal ul { display: grid; margin: 0; padding: 0; list-style: none; }
+  .gmodal li { position: relative; padding: .7rem 0 .7rem 1.4rem; border-block-start: 1px solid var(--color-border); line-height: 1.4; }
+  .gmodal li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: .5rem; height: .5rem; background: var(--bar); }
+  .gmodal__note { max-width: none; margin: 1.25rem 0 0; padding: 1rem; background: var(--color-bg-secondary); font-size: .9rem; line-height: 1.45; color: var(--color-fg-muted); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (max-width: 47.99rem) {
     .gantt__milestone { grid-column: 1 / -1 !important; justify-self: end; padding-inline: 0; }
@@ -110,6 +134,5 @@ const range = (start: number, span: number) => span === 1 ? programMonths[start]
     .gantt__bar { height: 1.9rem; }
     .gantt__row--invest { align-items: end; }
     .gantt__payments { grid-template-columns: var(--cols); gap: 0; }
-    .gantt__detail ul { grid-template-columns: 1fr 1fr; }
   }
 </style>

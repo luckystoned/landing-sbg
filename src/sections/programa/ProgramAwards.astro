@@ -13,10 +13,9 @@ const { awards } = sbgPrograma;
       <h3>{awards.prizesLabel}</h3>
       <ol class="aw__prizes">
         {awards.prizes.map((prize) => (
-          <li><span>{prize.name}</span><strong>{prize.amount}{prize.note && <small>{prize.note}</small>}</strong></li>
+          <li><span>{prize.name}</span>{prize.amount && <strong>{prize.amount}</strong>}</li>
         ))}
       </ol>
-      <p class="aw__sum"><span>{awards.prizesTotal.label}</span><strong>{awards.prizesTotal.amount}</strong></p>
     </div>
     <div>
       <h3>{awards.juryLabel}</h3>
@@ -37,7 +36,7 @@ const { awards } = sbgPrograma;
   h3 { margin: 0; padding-block-end: 1rem; border-block-end: 1px solid var(--color-fg-primary); font: 600 var(--text-eyebrow)/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; }
   ol { margin: 0; padding: 0; list-style: none; }
   .aw__prizes li { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 0; border-block-end: 1px solid var(--color-border); }
-  .aw__prizes span { max-width: 16ch; font-size: var(--text-body-lg); line-height: 1.2; }
+  .aw__prizes span { max-width: 16ch; min-height: 2.4em; font-size: var(--text-body-lg); line-height: 1.2; }
   .aw__prizes strong, .aw__sum strong { display: grid; justify-items: end; font: 400 clamp(2.25rem,5vw,4rem)/.9 var(--font-display); letter-spacing: -.03em; white-space: nowrap; }
   small { margin-block-start: .5rem; font: 600 .65rem/1.2 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; color: var(--color-fg-muted); }
   .aw__jury li { display: grid; grid-template-columns: 2.5rem 1fr; align-items: baseline; padding: 1.25rem 0; border-block-end: 1px solid var(--color-border); font-size: var(--text-body-lg); line-height: 1.2; }
