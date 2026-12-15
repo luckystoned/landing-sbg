@@ -15,11 +15,6 @@ const image = (slug: string, variant: string) => ({
   <div class="fin__list">
     {finalists.items.map((item) => (
       <article>
-        <div class="fin__media">
-          {["a", "b"].map((variant, i) => (
-            <img {...image(item.slug, variant)} sizes="(max-width: 767px) calc(100vw - 2rem), 50vw" alt={item.alts[i]} width="1280" height="720" loading="lazy" decoding="async" />
-          ))}
-        </div>
         <div class="fin__copy">
           <div>
             <p class="fin__tag">{finalists.tag}</p>
@@ -28,8 +23,17 @@ const image = (slug: string, variant: string) => ({
           </div>
           <p class="fin__concept">{item.concept}</p>
         </div>
+        <div class="fin__media">
+          {["a", "b"].map((variant, i) => (
+            <img {...image(item.slug, variant)} sizes="(max-width: 767px) calc(100vw - 2rem), 50vw" alt={item.alts[i]} width="1280" height="720" loading="lazy" decoding="async" />
+          ))}
+        </div>
       </article>
     ))}
+  </div>
+  <div class="fin__jury">
+    <h3>{finalists.juryLabel}</h3>
+    <ul>{finalists.jury.map((name) => <li>{name}</li>)}</ul>
   </div>
   <p class="fin__source">{finalists.source}</p>
 </section>
@@ -50,10 +54,14 @@ const image = (slug: string, variant: string) => ({
   .fin__artist { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .9rem; margin: 1rem 0 0; font-size: var(--text-body-lg); }
   .fin__artist span { font-size: var(--text-body); color: var(--soft); }
   .fin__concept { max-width: 62ch; margin: 0; line-height: 1.5; color: var(--soft); }
+  .fin__jury { display: grid; gap: 1.5rem; padding-block: clamp(2rem,5vw,3.5rem); border-block-end: 1px solid var(--line); }
+  .fin__jury h3 { font: 600 var(--text-eyebrow)/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; color: var(--color-brand); }
+  .fin__jury ul { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; font: 400 clamp(1.6rem,3vw,2.4rem)/1.15 var(--font-display); letter-spacing: -.02em; }
   .fin__source { max-width: none; margin: 0; padding-block: 1.5rem clamp(2rem,5vw,3.5rem); font-size: var(--text-caption); color: var(--soft); }
   @media (min-width: 48rem) {
     .fin__intro { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 3rem; }
     .fin__media { grid-template-columns: 1fr 1fr; }
     .fin__copy { grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: start; }
+    .fin__jury { grid-template-columns: 1fr 1.25fr; gap: 3rem; }
   }
 </style>

@@ -174,6 +174,8 @@ export const sbgPrograma = {
         concept: 'Edén integra aspectos centrales del Palacio Molina y de Barracas —la arquitectura, la naturaleza y el trabajo— a través de alegorías que juegan entre lo fantástico, lo histórico y el universo queer. Tomando como soporte una de las columnas del hall de entrada, la obra entrelaza la estructura de un árbol gomero con engranajes industriales, la cuenca del Riachuelo y figuras que rinden homenaje a la memoria obrera del barrio. Al retomar el estilo de los grandes realizadores locales de principios del siglo XX, la propuesta propone una relectura contemporánea e inclusiva que rinde tributo al pasado mientras amplía el tejido social del presente.',
         alts: ['Detalle de la maqueta de Edén, modelada en arcilla gris, con figuras en relieve', 'Tres vistas de la maqueta de Edén: una columna con forma de árbol gomero'] },
     ],
+    juryLabel: 'Jurado seleccionador',
+    jury: ['Guad Creche', 'Carlos Herrera', 'Florencia Malbrán', 'Federico Curutchet', 'Guido Barenboim'],
     source: 'Textos e imágenes: presentación de finalistas del Premio GES a las Artes 2026. Renders, diseños y maquetas de cada artista.',
   },
   closing: {
