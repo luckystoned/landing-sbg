@@ -7,7 +7,8 @@ const { awards } = sbgPrograma;
 ---
 <section id="premios" class="aw" aria-labelledby="premios-title" data-status="PROPOSED">
   <header><SectionLabel {index} label={awards.label} /><span class="status-badge">Propuesta</span></header>
-  <div class="aw__intro"><h2 id="premios-title">{awards.heading}</h2><p>{awards.intro}</p></div>
+  <div class="aw__intro"><h2 id="premios-title">{awards.heading}</h2><p class="aw__kicker">{awards.kicker}</p></div>
+  <div class="aw__text">{awards.paragraphs.map((text) => <p>{text}</p>)}</div>
   <div class="aw__cols">
     <div>
       <h3>{awards.prizesLabel}</h3>
@@ -16,12 +17,14 @@ const { awards } = sbgPrograma;
           <li><span>{prize.name}</span>{prize.amount && <strong>{prize.amount}</strong>}</li>
         ))}
       </ol>
+      <p class="aw__note">{awards.prizesNote}</p>
     </div>
     <div>
       <h3>{awards.juryLabel}</h3>
       <ol class="aw__jury">
         {awards.jury.map((member, i) => <li><span>0{i + 1}</span>{member}</li>)}
       </ol>
+      <p class="aw__note">{awards.juryNote}</p>
       <p class="aw__sum"><span>{awards.juryFee.label}</span><strong>{awards.juryFee.amount}<small>{awards.juryFee.note}</small></strong></p>
     </div>
   </div>
@@ -31,7 +34,11 @@ const { awards } = sbgPrograma;
   header { display: flex; justify-content: space-between; gap: 1rem; }
   .aw__intro { display: grid; gap: 1.5rem; margin: clamp(3rem,7vw,6rem) 0 clamp(2.5rem,6vw,4.5rem); }
   h2 { max-width: 12ch; margin: 0; font-size: var(--text-display-lg); line-height: .92; letter-spacing: -.04em; }
-  .aw__intro p { max-width: 38ch; margin: 0; font-size: var(--text-body-lg); color: var(--color-fg-muted); }
+  .aw__kicker { max-width: 30ch; margin: 0; font: 600 var(--text-eyebrow)/1.5 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; color: var(--color-accent); }
+  .aw__text { margin-block-end: clamp(3rem,7vw,5rem); padding-block-start: 1.5rem; border-block-start: 1px solid var(--color-fg-primary); }
+  .aw__text p { max-width: 62ch; margin: 0 0 1.1rem; line-height: 1.5; break-inside: avoid; }
+  .aw__text p:first-child { font-size: var(--text-body-lg); line-height: 1.35; }
+  .aw__note { max-width: 44ch; margin: 1.25rem 0 0; padding-inline-start: 1rem; border-inline-start: 3px solid var(--color-brand); line-height: 1.4; }
   .aw__cols { display: grid; gap: 3.5rem; }
   h3 { margin: 0; padding-block-end: 1rem; border-block-end: 1px solid var(--color-fg-primary); font: 600 var(--text-eyebrow)/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; }
   ol { margin: 0; padding: 0; list-style: none; }
@@ -47,5 +54,6 @@ const { awards } = sbgPrograma;
   @media (min-width: 48rem) {
     .aw__intro { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 3rem; }
     .aw__cols { grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .aw__text { columns: 2; column-gap: 4rem; }
   }
 </style>

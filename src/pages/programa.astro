@@ -1,7 +1,9 @@
 ---
-// Página interna: cronograma e inversión, premios y jurado, objetivos, comunicación, plataforma, caso GES y referentes.
+// Página interna: apertura (por qué una convocatoria, la materia, resultados), cronograma e inversión, premio y exposición, objetivos, comunicación, plataforma, caso GES y referentes.
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProgramHero from '@/sections/programa/ProgramHero.astro';
+import ProgramText from '@/sections/programa/ProgramText.astro';
+import ProgramResults from '@/sections/programa/ProgramResults.astro';
 import ProgramGantt from '@/sections/programa/ProgramGantt.astro';
 import ProgramObjectives from '@/sections/programa/ProgramObjectives.astro';
 import ProgramCommunication from '@/sections/programa/ProgramCommunication.astro';
@@ -19,14 +21,17 @@ const schema = buildWebPageSchema({name:programMetadata.title,description:progra
 <BaseLayout metadata={programMetadata} {schema}>
   <main id="content" class="mx-auto max-w-content">
     <ProgramHero />
-    <ProgramGantt index="01" />
-    <ProgramAwards index="02" />
-    <ProgramObjectives index="03" />
-    <ProgramCommunication index="04" />
-    <ProgramPlatform index="05" />
-    <ProgramGes index="06" />
-    <ProgramGesFinalists index="07" />
-    <ProgramReferences index="08" />
-    <FinalCta brand closing={sbgPrograma.closing} copy={{meta:'Propuesta privada · Programa',discussion:'Fecha de inicio · sede · premios · jurado · alcance en Nordelta'}} />
+    <ProgramText index="01" content={sbgPrograma.why} />
+    <ProgramText index="02" content={sbgPrograma.materia} dark />
+    <ProgramResults index="03" />
+    <ProgramGantt index="04" />
+    <ProgramAwards index="05" />
+    <ProgramObjectives index="06" />
+    <ProgramCommunication index="07" />
+    <ProgramPlatform index="08" />
+    <ProgramGes index="09" />
+    <ProgramGesFinalists index="10" />
+    <ProgramReferences index="11" />
+    <FinalCta brand closing={sbgPrograma.closing} copy={{meta:'Propuesta privada · Programa',discussionTitle:'Próximos pasos',discussion:'Fecha de inicio · sede · premios · jurado · alcance en Nordelta'}} />
   </main>
 </BaseLayout>

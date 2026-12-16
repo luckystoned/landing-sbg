@@ -68,6 +68,12 @@ const range = (start: number, span: number) => span === 1 ? programMonths[start]
     </div>
   </div>
 
+  <dl class="gantt__total">
+    {gantt.total.rows.map((row) => (
+      <div><dt>{row.label}{row.note && <small>{row.note}</small>}</dt><dd>{row.amount}</dd></div>
+    ))}
+    <div class="gantt__grand"><dt>{gantt.total.label}</dt><dd>{gantt.total.amount}</dd></div>
+  </dl>
 </section>
 <style>
   .gantt { position: relative; isolation: isolate; padding-inline: var(--space-gutter); background: var(--color-fg-primary); color: var(--color-on-dark); --line: #ffffff24; --cols: repeat(6, minmax(0, 1fr)); }
@@ -98,6 +104,14 @@ const range = (start: number, span: number) => span === 1 ? programMonths[start]
   .gantt__payments small { font: 600 .65rem/1.2 var(--font-utility); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-on-dark) 60%, transparent); }
   .gantt__payments b { display: flex; align-items: baseline; gap: .35rem; font: 400 clamp(1.6rem,2.4vw,2.1rem)/1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
   .gantt__payments b i { font: 600 .62rem/1 var(--font-utility); letter-spacing: .08em; color: color-mix(in srgb, var(--color-on-dark) 60%, transparent); }
+  .gantt__total { max-width: 44rem; margin: clamp(2.5rem,6vw,4rem) 0 0 auto; }
+  .gantt__total div { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding: .9rem 0; border-block-end: 1px solid var(--line); }
+  .gantt__total dt { display: grid; gap: .25rem; font-size: 1rem; line-height: 1.3; }
+  .gantt__total dt small { font: 600 .65rem/1.2 var(--font-utility); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-on-dark) 60%, transparent); }
+  .gantt__total dd { margin: 0; font: 400 clamp(1.3rem,2vw,1.6rem)/1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
+  .gantt__total .gantt__grand { align-items: end; padding-block: 1.5rem 0; border-block-end: 0; border-block-start: 1px solid var(--color-on-dark); margin-block-start: -1px; }
+  .gantt__grand dt { font: 600 var(--text-eyebrow)/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; color: var(--color-brand); }
+  .gantt__total .gantt__grand dd { font-size: clamp(2.5rem,6vw,4.5rem); line-height: .9; letter-spacing: -.03em; }
   .gantt__open { width: 100%; margin: 0; border: 0; border-block-end: 1px solid var(--line); background: none; color: inherit; text-align: start; cursor: pointer; }
   .gantt__open:hover .gantt__name { color: var(--bar); }
   .gantt__open:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }

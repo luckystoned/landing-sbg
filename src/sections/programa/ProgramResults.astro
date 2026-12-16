@@ -1,0 +1,60 @@
+---
+// Resultados de la convocatoria y cuadro comparativo con una exposición convencional.
+import SectionLabel from "@/components/ui/SectionLabel.astro";
+import { sbgPrograma } from "@/data/sbg/programa";
+interface Props { index: string }
+const { index } = Astro.props;
+const { results } = sbgPrograma;
+const [dimension, conventional, proposed] = results.compare.columns;
+---
+<section id="resultados" class="res" aria-labelledby="resultados-title" data-status="PROPOSED">
+  <header><SectionLabel {index} label={results.label} /><span class="status-badge">Propuesta</span></header>
+  <h2 id="resultados-title">{results.heading}</h2>
+  <ol class="res__list">
+    {results.items.map((item, i) => <li><span>0{i + 1}</span>{item}</li>)}
+  </ol>
+  <table class="res__table">
+    <caption>{results.compare.caption}</caption>
+    <thead><tr><th scope="col">{dimension}</th><th scope="col">{conventional}</th><th scope="col">{proposed}</th></tr></thead>
+    <tbody>
+      {results.compare.rows.map(([name, before, after]) => (
+        <tr><th scope="row">{name}</th><td data-label={conventional}>{before}</td><td data-label={proposed}>{after}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="res__closing">{results.closing.map((line) => <span>{line}</span>)}</p>
+</section>
+<style>
+  .res { padding-inline: var(--space-gutter); }
+  header { display: flex; justify-content: space-between; gap: 1rem; }
+  h2 { max-width: 13ch; margin: clamp(3rem,7vw,6rem) 0 clamp(2.5rem,6vw,4.5rem); font-size: var(--text-display-lg); line-height: .92; letter-spacing: -.04em; }
+  .res__list { display: grid; margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--color-fg-primary); }
+  .res__list li { display: grid; grid-template-columns: 2.5rem 1fr; align-items: baseline; padding: 1.15rem 0; border-block-end: 1px solid var(--color-border); font-size: var(--text-body-lg); line-height: 1.25; }
+  .res__list span { font: 600 var(--text-eyebrow)/1.3 var(--font-utility); color: var(--color-accent); }
+  .res__table { width: 100%; margin-block-start: clamp(3.5rem,8vw,6rem); border-collapse: collapse; text-align: start; }
+  caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  th, td { padding: 1rem 1.5rem 1rem 0; border-block-end: 1px solid var(--color-border); text-align: start; vertical-align: top; font-weight: 400; line-height: 1.35; }
+  thead th { padding-block: 0 1rem; border-block-end: 1px solid var(--color-fg-primary); font: 600 var(--text-eyebrow)/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; }
+  thead th:last-child { color: var(--color-accent); }
+  tbody th { font: 600 var(--text-eyebrow)/1.5 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; }
+  tbody td:nth-child(2) { color: var(--color-fg-muted); }
+  tbody td:last-child { font-size: var(--text-body-lg); line-height: 1.25; }
+  .res__closing { margin: clamp(4rem,10vw,8rem) 0 0; font: 400 clamp(2rem,4.5vw,4.25rem)/1.02 var(--font-display); letter-spacing: -.04em; }
+  .res__closing span { display: block; }
+  .res__closing span:last-child { color: var(--color-accent); }
+  @media (max-width: 47.99rem) {
+    .res__table, tbody, tr, tbody th, td { display: block; }
+    thead { display: none; }
+    tr { padding-block: 1.25rem; border-block-end: 1px solid var(--color-border); }
+    tbody tr:first-child { border-block-start: 1px solid var(--color-fg-primary); }
+    tbody th, td { padding: 0; border: 0; }
+    td { margin-block-start: .9rem; }
+    td::before { content: attr(data-label); display: block; margin-block-end: .2rem; font: 600 .62rem/1.3 var(--font-utility); letter-spacing: .09em; text-transform: uppercase; color: var(--color-fg-muted); }
+    tbody td:last-child::before { color: var(--color-accent); }
+  }
+  @media (min-width: 48rem) {
+    .res__list { grid-template-columns: 1fr 1fr; column-gap: 4rem; }
+    th:first-child { width: 24%; }
+    th:nth-child(2), td:nth-child(2) { width: 32%; }
+  }
+</style>
