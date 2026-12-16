@@ -268,8 +268,8 @@ export const sbgPrograma = {
   },
   finalists: {
     label: 'Finalistas GES 2026',
-    heading: 'Las cuatro obras finalistas.',
-    intro: 'De más de cien postulaciones, el jurado eligió cuatro propuestas de sitio específico para el hall central del Palacio Molina.',
+    heading: 'Dos de las obras finalistas.',
+    intro: 'De más de cien postulaciones, el jurado eligió sus finalistas: propuestas de sitio específico para el hall central del Palacio Molina. Acá van dos de ellas.',
     tag: 'Finalista Premio GES a las Artes 2026',
     items: [
       { slug: 'woodgate', work: 'Las Pampas, ARC', artist: 'Agustina Woodgate', handle: '@lawoodgate',
@@ -278,12 +278,6 @@ export const sbgPrograma = {
       { slug: 'pomar', work: 'Fachada horizontal', artist: 'Jorge Pomar', handle: '@jorge.pomar',
         concept: 'Fachada horizontal es una intervención de sitio específico que traslada al interior del Palacio Molina los elementos característicos de su fachada histórica: sus puertas, ventanas y la leyenda Sociedad Anónima Fábrica de Alpargatas. Reproducidas en acero inoxidable pulido a escala 1:1, estas superficies reflectantes funcionan como portales que activan poéticamente la memoria industrial del edificio, multiplicando la luz y ampliando el espacio. Al reflejar la arquitectura y a quienes hoy la habitan, la obra enlaza pasado y presente, convirtiendo el reflejo en una forma de hacer visible la continuidad entre la memoria, la identidad del barrio y sus usos actuales.',
         alts: ['Render de Fachada horizontal: la fachada histórica reproducida en el cielorraso del hall, vista desde abajo', 'Render de Fachada horizontal desde el hall, con una persona a escala'] },
-      { slug: 'canvas', work: 'Losa radiante', artist: 'Nacha Canvas', handle: '@nachacanvas',
-        concept: 'Losa radiante es una intervención permanente en el hall del Palacio Molina realizada mediante la técnica de terrazo granítico hecho in situ con áridos de mármol nacional. El diseño traslada a escala arquitectónica la lógica del dibujo mediante flejes metálicos que delimitan áreas de color y dibujan curvas que se expanden. En diálogo con la identidad industrial de la ex fábrica Alpargatas y la estética de las antiguas galerías comerciales porteñas, la obra convierte el espacio de tránsito en un portal temporal que recupera el brillo, el color y la confianza en la materia como gestos que transforman la experiencia cotidiana.',
-        alts: ['Diseño de Losa radiante: formas blancas, grises y bordó sobre un piso de terrazo granítico', 'Planta del hall con la ubicación de Losa radiante en el piso'] },
-      { slug: 'minkiewicz', work: 'Edén', artist: 'Alexis Minkiewicz', handle: '@alexisminkiewicz',
-        concept: 'Edén integra aspectos centrales del Palacio Molina y de Barracas —la arquitectura, la naturaleza y el trabajo— a través de alegorías que juegan entre lo fantástico, lo histórico y el universo queer. Tomando como soporte una de las columnas del hall de entrada, la obra entrelaza la estructura de un árbol gomero con engranajes industriales, la cuenca del Riachuelo y figuras que rinden homenaje a la memoria obrera del barrio. Al retomar el estilo de los grandes realizadores locales de principios del siglo XX, la propuesta propone una relectura contemporánea e inclusiva que rinde tributo al pasado mientras amplía el tejido social del presente.',
-        alts: ['Detalle de la maqueta de Edén, modelada en arcilla gris, con figuras en relieve', 'Tres vistas de la maqueta de Edén: una columna con forma de árbol gomero'] },
     ],
     juryLabel: 'Jurado seleccionador',
     jury: ['Guad Creche', 'Carlos Herrera', 'Florencia Malbrán', 'Federico Curutchet', 'Guido Barenboim'],
